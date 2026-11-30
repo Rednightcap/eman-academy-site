@@ -6,7 +6,7 @@ Lees dit eerst. Werk dit bestand bij als er iets verandert.
 
 - Site voor Eman Academy: voetbaltraining van Sam Eman in Den Haag.
 - Spelers van 7 tot 14 jaar, maximaal 5 per groep, 60 minuten, het hele jaar door.
-- Live: https://eman-academy-site.vercel.app (tijdelijk wachtwoord `eman2026`, zie `src/app/password-gate.tsx`).
+- Live: https://eman-academy-site.vercel.app.
 - Vercel bouwt automatisch: `main` is productie, elke andere branch krijgt een preview.
 
 ## Voor wie (users)

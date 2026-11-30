@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Bebas_Neue, Archivo } from "next/font/google";
 import "./globals.css";
-import PasswordGate from "./password-gate"; // TIJDELIJK — verwijder deze regel om wachtwoord uit te zetten
 
 const inter = Inter({
   variable: "--font-inter",
@@ -36,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="nl" className={`${inter.variable} ${bebas.variable} ${archivo.variable}`}>
-      <body><PasswordGate>{children}</PasswordGate></body>
+      <body>{children}</body>
     </html>
   );
 }
