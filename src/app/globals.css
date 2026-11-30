@@ -11,18 +11,17 @@
   --color-card-alt: #141414;
   --color-border: #1a1a1a;
   --color-muted: #666666;
-  --color-paper: #f4f1ea;
-  --color-ink: #0a1a33;
-  --color-blue: #1f5bff;
-  --color-blue-dark: #1747cc;
-  --color-sun: #ffd100;
+  --color-ink: #14181f;
+  --color-mist: #f3f5f8;
+  --color-line: #e2e6ec;
+  --font-head: var(--font-archivo);
   --font-display: var(--font-bebas);
   --font-body: var(--font-inter);
 }
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #ffffff;
+  --background: #ffffff;
+  --foreground: #14181f;
 }
 
 * {
@@ -47,7 +46,7 @@ body {
   color: white;
 }
 
-/* Scroll-triggered animations */
+/* Scroll-triggered animations (voorbeeldrapport) */
 .fade-up {
   opacity: 0;
   transform: translateY(40px);
@@ -65,46 +64,6 @@ body {
 .fade-up-delay-3 { transition-delay: 0.3s; }
 .fade-up-delay-4 { transition-delay: 0.4s; }
 
-/* Diagonal lines animation */
-@keyframes diagonal-slide {
-  0% { transform: translateX(-100%) translateY(-100%); }
-  100% { transform: translateX(100%) translateY(100%); }
-}
-
-.diagonal-lines {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 40px,
-    rgba(26, 58, 107, 0.04) 40px,
-    rgba(26, 58, 107, 0.04) 41px
-  );
-  animation: diagonal-slide 30s linear infinite;
-}
-
-/* Glow effect for buttons */
-.glow-navy {
-  box-shadow: 0 0 0 rgba(26, 58, 107, 0);
-  transition: box-shadow 0.4s ease, transform 0.3s ease, background-color 0.3s ease;
-}
-
-.glow-navy:hover {
-  box-shadow: 0 0 30px rgba(59, 125, 216, 0.3), 0 0 60px rgba(26, 58, 107, 0.2);
-  transform: translateY(-2px);
-}
-
-/* Card lift */
-.card-lift {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
-}
-
-.card-lift:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
 /* Number input arrows hidden */
 input[type='number']::-webkit-outer-spin-button,
 input[type='number']::-webkit-inner-spin-button {
@@ -119,21 +78,3 @@ input[type='number'] { -moz-appearance: textfield; }
   outline-offset: 2px;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #0a0a0a; }
-::-webkit-scrollbar-thumb { background: #1a3a6b; border-radius: 3px; }
-
-/* Homepage marquee band */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee { animation: marquee 40s linear infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .marquee { animation: none; }
-  html { scroll-behavior: auto; }
-}
-
-.home ::selection { background: #ffd100; color: #0a1a33; }
-.home :focus-visible { outline: 3px solid #1f5bff; outline-offset: 3px; }
