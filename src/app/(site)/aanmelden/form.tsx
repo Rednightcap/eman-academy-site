@@ -67,7 +67,7 @@ export default function AanmeldForm({ plan }: { plan?: string }) {
                 className="sr-only"
               />
               <span className="block text-[15px] font-bold">{k.label}</span>
-              <span className={`block text-[14px] ${keuze === k.id ? "text-sun" : "text-ink/60"}`}>{k.prijs}</span>
+              <span className={`block text-[14px] ${keuze === k.id ? "text-white/75" : "text-ink/60"}`}>{k.prijs}</span>
             </label>
           ))}
         </div>

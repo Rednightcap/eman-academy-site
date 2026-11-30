@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Logo } from "./header";
+import { Logo } from "./logo";
 import { INSTAGRAM_URL, NAV, WHATSAPP_DISPLAY, WHATSAPP_URL, wrap } from "./site";
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-deep pb-20 text-white lg:pb-0">
+    <footer className="bg-navy-deep pb-20 text-white lg:pb-0 print:hidden">
       <div className={`${wrap} grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr_1fr]`}>
         <div>
           <Logo light />

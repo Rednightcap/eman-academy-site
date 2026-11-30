@@ -42,7 +42,7 @@ export function PrijsKaarten({ kort = false }: { kort?: boolean }) {
             </h3>
             <p className={`mt-1 text-[15px] ${pop ? "text-white/75" : "text-ink/70"}`}>{p.kort}</p>
             <p className="mt-6 flex items-baseline gap-2">
-              <span className={`font-display text-[72px] leading-[0.85] ${pop ? "text-sun" : "text-navy"}`}>{p.prijs}</span>
+              <span className={`font-display text-[72px] leading-[0.85] ${pop ? "text-white" : "text-navy"}`}>{p.prijs}</span>
               <span className={`text-[16px] font-semibold ${pop ? "text-white/80" : "text-ink/70"}`}>{p.eenheid}</span>
             </p>
             <p className={`mt-2 text-[14px] font-semibold ${pop ? "text-white/70" : "text-ink/60"}`}>
@@ -52,7 +52,7 @@ export function PrijsKaarten({ kort = false }: { kort?: boolean }) {
               <ul className={`mt-7 flex-1 space-y-3 border-t pt-6 text-[16px] ${pop ? "border-white/15" : "border-line"}`}>
                 {p.inbegrepen.map((f) => (
                   <li key={f} className="flex gap-3">
-                    <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${pop ? "bg-sun text-navy" : "bg-navy text-white"}`}>
+                    <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${pop ? "bg-white text-navy" : "bg-navy text-white"}`}>
                       <Check className="h-3 w-3" />
                     </span>
                     {f}
@@ -123,7 +123,7 @@ export function MeerLink({ href, children, light = false }: { href: string; chil
       href={href}
       className={`group inline-flex items-center gap-2 text-[16px] font-bold ${light ? "text-white" : "text-navy"}`}
     >
-      <span className="underline decoration-sun decoration-2 underline-offset-[6px]">{children}</span>
+      <span className="underline decoration-current/30 decoration-2 underline-offset-[6px]">{children}</span>
       <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
     </Link>
   );

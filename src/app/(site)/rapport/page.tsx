@@ -81,7 +81,7 @@ export default function Rapport() {
             </div>
           </div>
           <div className="rounded-[28px] bg-sand p-6 sm:p-10">
-            <div className="mx-auto max-w-[420px] rotate-1">
+            <div className="mx-auto max-w-[420px]">
               <RapportKaart />
             </div>
             <p className="mt-5 text-center text-[14px] text-ink/70">Voorbeeld. Naam en cijfers zijn verzonnen.</p>
@@ -140,7 +140,7 @@ export default function Rapport() {
                 <span className="tabular-nums text-ink/60">
                   {m.vorig} <span className="text-[13px]">{m.eenheid}</span>
                 </span>
-                <span className={`font-bold tabular-nums ${m.beter ? "text-grass" : "text-ink/70"}`}>
+                <span className={`font-bold tabular-nums text-ink`}>
                   {m.nu} <span className="text-[13px] font-semibold">{m.eenheid}</span>
                 </span>
               </div>

@@ -85,7 +85,7 @@ export default function Training() {
           <ol className="relative mt-12 grid gap-4 lg:grid-cols-5">
             {opbouw.map((o, i) => (
               <li key={o.titel} className={`flex flex-col rounded-[22px] p-6 ${i === 2 ? "bg-navy text-white" : "bg-cream"}`}>
-                <span className={`text-[15px] font-semibold tabular-nums ${i === 2 ? "text-sun" : "text-navy"}`}>
+                <span className={`text-[15px] font-semibold tabular-nums ${i === 2 ? "text-white/75" : "text-navy"}`}>
                   {o.min} min
                 </span>
                 <h3 className="mt-4 font-head text-[19px] font-bold leading-tight">{o.titel}</h3>
@@ -131,7 +131,7 @@ export default function Training() {
                     {r.status === "vol" ? (
                       <span className="text-[14px] font-semibold text-ink/55">Wachtlijst</span>
                     ) : (
-                      <span className="text-[14px] font-bold text-grass">Plek vrij</span>
+                      <span className="text-[14px] font-semibold text-ink">Plek vrij</span>
                     )}
                   </span>
                 </li>

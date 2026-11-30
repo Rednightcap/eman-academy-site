@@ -44,12 +44,12 @@ export default function OverSam() {
             <div className="relative">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-mist">
                 <Image
-                  src="/sam.jpg"
+                  src="/sam-portret.jpg"
                   alt="Sam Eman met een teamgenoot en de beker na een gewonnen finale op Aruba"
                   fill
                   priority
                   sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover object-[45%_center]"
+                  className="object-cover object-top"
                 />
               </div>
             </div>

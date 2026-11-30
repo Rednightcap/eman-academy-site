@@ -5,7 +5,7 @@ import { WA_PROEF } from "./site";
 /* Vaste balk onderin op mobiel, zodat aanmelden altijd één tik is. */
 export default function MobileBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 p-3 backdrop-blur lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 print:hidden border-t border-line bg-paper/95 p-3 backdrop-blur lg:hidden">
       <div className="flex gap-2">
         <a
           href={WA_PROEF}

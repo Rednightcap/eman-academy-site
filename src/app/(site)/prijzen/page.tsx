@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 function Cel({ v }: { v: string | boolean }) {
   if (v === true)
     return (
-      <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-navy text-sun" aria-label="Ja">
+      <span className="inline-grid h-6 w-6 place-items-center rounded-full bg-navy text-white" aria-label="Ja">
         <Check className="h-3.5 w-3.5" />
       </span>
     );
@@ -124,8 +124,8 @@ export default function Prijzen() {
                 <dd className="font-bold tabular-nums">€1.188</dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="font-bold text-sun">Je bespaart</dt>
-                <dd className="font-display text-[40px] leading-none text-sun">€312</dd>
+                <dt className="font-bold">Je bespaart</dt>
+                <dd className="font-display text-[40px] leading-none">€312</dd>
               </div>
             </dl>
             <p className="mt-5 text-[15px] leading-relaxed text-white/75">

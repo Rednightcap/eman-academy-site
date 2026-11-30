@@ -4,25 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { WhatsAppIcon } from "./icons";
+import { Logo } from "./logo";
 import { NAV, WHATSAPP_DISPLAY, WHATSAPP_URL, btn, wrap } from "./site";
-
-export function Logo({ light = false }: { light?: boolean }) {
-  return (
-    <span className="flex items-center gap-2.5">
-      <span
-        className={`grid h-9 w-9 place-items-center rounded-full font-display text-[22px] leading-none ${
-          light ? "bg-sun text-navy" : "bg-navy text-sun"
-        }`}
-        aria-hidden
-      >
-        E
-      </span>
-      <span className={`font-head text-[20px] font-extrabold tracking-tight ${light ? "text-white" : "text-navy"}`}>
-        Eman Academy
-      </span>
-    </span>
-  );
-}
 
 export default function Header() {
   const pathname = usePathname();
@@ -30,24 +13,24 @@ export default function Header() {
 
   return (
     <>
-      <div className="bg-navy-deep text-[13px] text-white/85 sm:text-[14px]">
+      <div className="bg-navy-deep text-[13px] text-white/85 sm:text-[14px] print:hidden">
         <div className={`${wrap} flex h-9 items-center justify-between gap-4`}>
           <p className="truncate">
-            <span className="font-semibold text-sun">Proeftraining €14,99</span>
+            <span className="font-semibold text-white">Proeftraining €14,99</span>
             <span className="hidden sm:inline"> · niet goed, geld terug</span>
           </p>
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex shrink-0 items-center gap-1.5 font-semibold text-white hover:text-sun"
+            className="flex shrink-0 items-center gap-1.5 font-semibold text-white hover:underline"
           >
             <WhatsAppIcon className="h-4 w-4" />
             {WHATSAPP_DISPLAY}
           </a>
         </div>
       </div>
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/95 backdrop-blur">
+      <header className="sticky top-0 z-40 print:hidden border-b border-line/70 bg-paper/95 backdrop-blur">
         <div className={`${wrap} flex h-16 items-center justify-between sm:h-[76px]`}>
           <Link href="/" onClick={() => setOpen(false)} aria-label="Eman Academy, naar de homepage">
             <Logo />
@@ -66,7 +49,7 @@ export default function Header() {
                   }`}
                 >
                   {l.label}
-                  {active && <span className="absolute inset-x-0 -bottom-1 h-[3px] rounded-full bg-sun" />}
+                  {active && <span className="absolute inset-x-0 -bottom-1 h-[3px] rounded-full bg-navy" />}
                 </Link>
               );
             })}

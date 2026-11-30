@@ -29,7 +29,7 @@ Alles hieronder is verzonnen of aangenomen. Teksten staan grotendeels in `src/co
 - Rapport als pdf via WhatsApp in week 1
 - Kwartaalgesprek van 10 minuten
 - Jaaroverzicht
-- Alle cijfers en teksten van "Jayden" zijn voorbeeld
+- Alle cijfers en teksten van "Jayden" zijn voorbeeld (src/content/rapport-data.ts)
 
 ## Sam
 - Er staan geen quotes van Sam meer op de site

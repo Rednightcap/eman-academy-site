@@ -1,139 +1,116 @@
-/* Voorbeelddata voor het maandrapport. Naam en cijfers zijn verzonnen. */
+/* Grafieken en de compacte rapportkaart. Geen hooks, dus ook bruikbaar in servercomponenten. */
+import { METINGEN, ONDERDELEN, aanwezig, fmt, gem, maanden, speler, type Maand } from "@/content/rapport-data";
 
-export const speler = {
-  naam: "Jayden",
-  leeftijd: 11,
-  club: "SV Loosduinen",
-  team: "JO12",
-  positie: "Aanvaller",
-  maand: "maart 2026",
-  vorigeMaand: "februari",
-  volgendeMaand: "april",
-  aanwezig: 4,
-  sessies: 4,
-  groep: "Zaterdag 10:15, 10 – 11 jaar",
-};
+export const NAVY = "#163763";
+export const VORIG = "#9b917f";
+export const RASTER = "#e6dccb";
 
-export const onderdelen = [
-  { naam: "Techniek", nu: 7, vorig: 6 },
-  { naam: "Snelheid", nu: 6, vorig: 6 },
-  { naam: "Mentaliteit", nu: 8, vorig: 7 },
-  { naam: "Passing", nu: 5, vorig: 5 },
-  { naam: "Afwerking", nu: 7, vorig: 6 },
-];
+const laatste = maanden[maanden.length - 1];
+const vorige = maanden[maanden.length - 2];
 
-export const verloop = [
-  { maand: "dec", cijfer: 5.2 },
-  { maand: "jan", cijfer: 5.6 },
-  { maand: "feb", cijfer: 6.0 },
-  { maand: "mrt", cijfer: 6.6 },
-];
+/* Oude export, gebruikt op de rapportpagina */
+export const metingen = METINGEN.map((m) => ({
+  test: m.naam,
+  uitleg: m.uitleg,
+  vorig: fmt(vorige.metingen[m.key], m.decimalen),
+  nu: fmt(laatste.metingen[m.key], m.decimalen),
+  eenheid: m.eenheid === "s" ? "s" : m.eenheid === "/10" ? "van 10" : "keer",
+  beter: m.lagerIsBeter
+    ? laatste.metingen[m.key] < vorige.metingen[m.key]
+    : laatste.metingen[m.key] > vorige.metingen[m.key],
+}));
 
-/* Metingen: elke maand dezelfde tests, zodat je vooruitgang kunt meten */
-export const metingen = [
-  { test: "Sprint 20 meter", eenheid: "sec", vorig: "4,21", nu: "4,12", beter: true, uitleg: "Lager is beter" },
-  { test: "Hooghouden", eenheid: "keer", vorig: "38", nu: "52", beter: true, uitleg: "Beste van 3 pogingen" },
-  { test: "Passen onder druk", eenheid: "van 10", vorig: "5", nu: "6", beter: true, uitleg: "Aankomende passes in de oefenvorm" },
-  { test: "Afwerken met links", eenheid: "van 10", vorig: "2", nu: "4", beter: true, uitleg: "Schoten binnen de palen" },
-  { test: "Slalom met bal", eenheid: "sec", vorig: "11,8", nu: "11,9", beter: false, uitleg: "Lager is beter" },
-];
-
-export const komma = (n: number) => n.toFixed(1).replace(".", ",");
-export const gemiddelde = (k: "nu" | "vorig") =>
-  onderdelen.reduce((s, o) => s + o[k], 0) / onderdelen.length;
-
-const NAVY = "#163763";
-
-function punt(i: number, waarde: number, r: number, c: number) {
-  const hoek = (Math.PI * 2 * i) / onderdelen.length - Math.PI / 2;
+function punt(i: number, n: number, waarde: number, r: number, c: number) {
+  const hoek = (Math.PI * 2 * i) / n - Math.PI / 2;
   const straal = (waarde / 10) * r;
   return [c + straal * Math.cos(hoek), c + straal * Math.sin(hoek)] as const;
 }
+const veelhoek = (w: number[], r: number, c: number) =>
+  w.map((v, i) => punt(i, w.length, v, r, c).map((n) => n.toFixed(1)).join(",")).join(" ");
 
-const veelhoek = (waarden: number[], r: number, c: number) =>
-  waarden.map((w, i) => punt(i, w, r, c).map((n) => n.toFixed(1)).join(",")).join(" ");
-
-export function Radar({ labels = true, className = "" }: { labels?: boolean; className?: string }) {
+export function Radar({ nu, vorig, className = "" }: { nu: number[]; vorig?: number[]; className?: string }) {
   const size = 320;
   const c = size / 2;
-  const r = labels ? 104 : 140;
-  const n = onderdelen.length;
-
+  const r = 104;
+  const n = nu.length;
   return (
-    <svg
-      viewBox={`0 0 ${size} ${size}`}
-      className={className}
-      role="img"
-      aria-label={`Scores van ${speler.naam}: ${onderdelen.map((o) => `${o.naam} ${o.nu}`).join(", ")}`}
-    >
+    <svg viewBox={`0 0 ${size} ${size}`} className={className} role="img" aria-label={ONDERDELEN.map((o, i) => `${o} ${nu[i]}`).join(", ")}>
       {[2, 4, 6, 8, 10].map((ring) => (
-        <polygon
-          key={ring}
-          points={veelhoek(Array(n).fill(ring), r, c)}
-          fill={ring === 10 ? "#f8f3ea" : "none"}
-          stroke="#ddd0b8"
-          strokeWidth="1"
-        />
+        <polygon key={ring} points={veelhoek(Array(n).fill(ring), r, c)} fill="none" stroke={RASTER} strokeWidth="1" />
       ))}
-      {onderdelen.map((o, i) => {
-        const [x, y] = punt(i, 10, r, c);
-        return <line key={o.naam} x1={c} y1={c} x2={x} y2={y} stroke="#ddd0b8" strokeWidth="1" />;
+      {ONDERDELEN.map((o, i) => {
+        const [x, y] = punt(i, n, 10, r, c);
+        return <line key={o} x1={c} y1={c} x2={x} y2={y} stroke={RASTER} strokeWidth="1" />;
       })}
-      <polygon
-        points={veelhoek(onderdelen.map((o) => o.vorig), r, c)}
-        fill="none"
-        stroke="#8a8170"
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-      />
-      <polygon
-        points={veelhoek(onderdelen.map((o) => o.nu), r, c)}
-        fill="#f6c425"
-        fillOpacity="0.35"
-        stroke={NAVY}
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      {onderdelen.map((o, i) => {
-        const [x, y] = punt(i, o.nu, r, c);
-        return <circle key={o.naam} cx={x} cy={y} r="4" fill={NAVY} stroke="#fff" strokeWidth="2" />;
+      {vorig && (
+        <polygon points={veelhoek(vorig, r, c)} fill="none" stroke={VORIG} strokeWidth="1.5" strokeDasharray="4 4" />
+      )}
+      <polygon points={veelhoek(nu, r, c)} fill={NAVY} fillOpacity="0.1" stroke={NAVY} strokeWidth="2" strokeLinejoin="round" />
+      {nu.map((v, i) => {
+        const [x, y] = punt(i, n, v, r, c);
+        return <circle key={i} cx={x} cy={y} r="4" fill={NAVY} stroke="#fff" strokeWidth="2" />;
       })}
-      {labels &&
-        onderdelen.map((o, i) => {
-          const [x, y] = punt(i, 12.6, r, c);
-          return (
-            <text key={o.naam} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="13">
-              <tspan fill="#16191f" fontWeight="600">{o.naam}</tspan>
-              <tspan x={x} dy="16" fill={NAVY} fontWeight="700">{o.nu}</tspan>
-            </text>
-          );
-        })}
+      {ONDERDELEN.map((o, i) => {
+        const [x, y] = punt(i, n, 12.7, r, c);
+        return (
+          <text key={o} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="12.5" fill="#16191f">
+            <tspan fontWeight="600">{o}</tspan>
+            <tspan x={x} dy="15" fill="#5b5f66">{nu[i]}</tspan>
+          </text>
+        );
+      })}
     </svg>
   );
 }
 
-export function Scores() {
+export function Sparkline({
+  waarden,
+  className = "h-8 w-24",
+  omgekeerd = false,
+}: {
+  waarden: number[];
+  className?: string;
+  omgekeerd?: boolean;
+}) {
+  const w = 96;
+  const h = 32;
+  const min = Math.min(...waarden);
+  const max = Math.max(...waarden);
+  const span = max - min || 1;
+  const pts = waarden.map((v, i) => {
+    const x = waarden.length === 1 ? w / 2 : 4 + (i * (w - 8)) / (waarden.length - 1);
+    const t = (v - min) / span;
+    const y = omgekeerd ? 4 + t * (h - 8) : h - 4 - t * (h - 8);
+    return [x, y] as const;
+  });
+  const [lx, ly] = pts[pts.length - 1];
   return (
-    <ul className="divide-y divide-line">
-      {onderdelen.map((o) => {
-        const verschil = o.nu - o.vorig;
+    <svg viewBox={`0 0 ${w} ${h}`} className={className} aria-hidden>
+      <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={NAVY} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={lx} cy={ly} r="3.5" fill={NAVY} stroke="#fff" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+export function ScoreBalken({ nu, vorig }: { nu: number[]; vorig?: number[] }) {
+  return (
+    <ul className="space-y-3.5">
+      {ONDERDELEN.map((o, i) => {
+        const d = vorig ? nu[i] - vorig[i] : 0;
         return (
-          <li key={o.naam} className="py-3">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="text-[15px] font-semibold text-ink">{o.naam}</span>
-              <span className="text-[15px] text-ink/70">
-                {verschil > 0 && <span className="mr-2 font-semibold text-grass">+{verschil}</span>}
-                {verschil === 0 && <span className="mr-2">gelijk</span>}
-                <span className="font-head text-[18px] font-bold text-navy">{o.nu}</span>
+          <li key={o}>
+            <div className="flex items-baseline justify-between gap-3 text-[14px]">
+              <span className="font-medium text-ink">{o}</span>
+              <span className="tabular-nums text-ink/60">
+                {vorig && <span className="mr-2">{d > 0 ? `▲ ${d}` : d < 0 ? `▼ ${-d}` : "gelijk"}</span>}
+                <span className="font-semibold text-ink">{nu[i]}</span>
               </span>
             </div>
-            <div className="relative mt-2 h-2 rounded-full bg-mist">
-              <div className="h-2 rounded-full bg-navy" style={{ width: `${o.nu * 10}%` }} />
-              <span
-                className="absolute top-[-3px] h-[14px] w-[2px] bg-ink/50"
-                style={{ left: `${o.vorig * 10}%` }}
-                aria-hidden
-              />
+            <div className="relative mt-1.5 h-1.5 rounded-full bg-[#efe8dc]">
+              <div className="h-1.5 rounded-full bg-navy" style={{ width: `${nu[i] * 10}%` }} />
+              {vorig && (
+                <span className="absolute -top-[3px] h-3 w-[2px] rounded bg-[#9b917f]" style={{ left: `calc(${vorig[i] * 10}% - 1px)` }} aria-hidden />
+              )}
             </div>
           </li>
         );
@@ -142,42 +119,63 @@ export function Scores() {
   );
 }
 
-/* Compacte kaart voor op de site: laat zien hoe een rapport eruitziet. */
-export function RapportKaart({ compact = false }: { compact?: boolean }) {
+export function Kpi({ label, waarde, sub }: { label: string; waarde: string; sub?: React.ReactNode }) {
   return (
-    <div className="rounded-[20px] border border-line bg-white p-5 shadow-[0_24px_50px_-30px_rgba(15,38,69,0.55)] sm:p-6">
-      <div className="flex items-start justify-between gap-4 border-b border-line pb-3">
-        <div>
-          <p className="font-head text-[20px] font-extrabold leading-tight tracking-tight text-ink">{speler.naam}</p>
-          <p className="mt-0.5 text-[13px] text-ink/70">
-            {speler.leeftijd} jaar, {speler.positie.toLowerCase()}
-          </p>
-        </div>
-        <p className="text-right text-[13px] text-ink/70">
-          Maandrapport
-          <br />
-          <span className="font-semibold text-navy">{speler.maand}</span>
-        </p>
-      </div>
-      <Radar className={`mx-auto mt-1 w-full ${compact ? "max-w-[190px]" : "max-w-[300px]"}`} />
-      {!compact && (
-        <div className="mt-1 grid grid-cols-3 gap-3 border-t border-line pt-4 text-center">
-          <Feit getal={`${speler.aanwezig}/${speler.sessies}`} tekst="aanwezig" />
-          <Feit getal={komma(gemiddelde("nu"))} tekst="gemiddeld" />
-          <Feit getal={`+${komma(gemiddelde("nu") - gemiddelde("vorig"))}`} tekst="t.o.v. februari" />
-        </div>
-      )}
+    <div>
+      <p className="text-[13px] text-ink/60">{label}</p>
+      <p className="mt-1 font-head text-[26px] font-bold leading-none tracking-tight text-ink tabular-nums">{waarde}</p>
+      {sub && <p className="mt-1.5 text-[12.5px] text-ink/60">{sub}</p>}
     </div>
   );
 }
 
-export function Feit({ getal, tekst, light = false }: { getal: string; tekst: string; light?: boolean }) {
+/* Compacte kaart voor op de site: een uitsnede van het dashboard. */
+export function RapportKaart({ compact = false }: { compact?: boolean }) {
+  const m: Maand = laatste;
+  const v = vorige;
   return (
-    <div>
-      <p className={`font-head text-[18px] font-extrabold leading-none tracking-tight sm:text-[24px] ${light ? "text-sun" : "text-navy"}`}>
-        {getal}
-      </p>
-      <p className={`mt-1 text-[13px] ${light ? "text-white/75" : "text-ink/70"}`}>{tekst}</p>
+    <div className="overflow-hidden rounded-[18px] border border-line bg-white text-left shadow-[0_24px_50px_-32px_rgba(15,38,69,0.5)]">
+      <div className="flex items-center justify-between gap-3 bg-navy-deep px-5 py-3.5 text-white">
+        <div className="flex items-center gap-3">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-white/12 font-head text-[15px] font-bold">J</span>
+          <div className="leading-tight">
+            <p className="font-head text-[15px] font-bold">{speler.naam} {speler.achternaam}</p>
+            <p className="text-[12px] text-white/65">{speler.leeftijd} jaar · {speler.positie.toLowerCase()}</p>
+          </div>
+        </div>
+        <p className="text-right text-[12px] text-white/65">
+          Maandrapport
+          <br />
+          <span className="text-white">{m.naam} 2026</span>
+        </p>
+      </div>
+      <div className="grid grid-cols-3 divide-x divide-line border-b border-line">
+        {[
+          ["Aanwezig", `${aanwezig(m)}/${m.sessies.length}`],
+          ["Gemiddeld", fmt(gem(m))],
+          ["T.o.v. feb", `▲ ${fmt(gem(m) - gem(v))}`],
+        ].map(([l, w]) => (
+          <div key={l} className="px-4 py-3">
+            <p className="text-[12px] text-ink/55">{l}</p>
+            <p className="mt-0.5 font-head text-[19px] font-bold tabular-nums text-ink">{w}</p>
+          </div>
+        ))}
+      </div>
+      <div className="px-5 py-4">
+        {compact ? (
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[12px] text-ink/55">Gemiddeld per maand</p>
+              <p className="mt-1 text-[13px] tabular-nums text-ink/75">
+                {maanden.map((x) => fmt(gem(x))).join(" → ")}
+              </p>
+            </div>
+            <Sparkline waarden={maanden.map(gem)} className="h-10 w-28" />
+          </div>
+        ) : (
+          <ScoreBalken nu={m.scores} vorig={v.scores} />
+        )}
+      </div>
     </div>
   );
 }

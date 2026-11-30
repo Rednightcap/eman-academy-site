@@ -21,7 +21,7 @@ export const btnSun = `${base} bg-sun text-ink hover:bg-[#ffd648]`;
 export const btnGhost = `${base} border-2 border-navy/25 text-navy hover:border-navy`;
 export const btnGhostLight = `${base} border-2 border-white/35 text-white hover:border-white`;
 export const textLink =
-  "font-semibold text-navy underline decoration-sun decoration-2 underline-offset-4 hover:decoration-navy";
+  "font-semibold text-navy underline decoration-navy/30 decoration-2 underline-offset-4 hover:decoration-navy";
 
 export const wrap = "mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12";
 export const h1 = "font-head text-[40px] font-extrabold leading-[1.02] tracking-[-0.02em] sm:text-[56px] lg:text-[68px]";

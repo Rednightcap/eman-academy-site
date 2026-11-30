@@ -73,23 +73,25 @@ De eigenaar herkent dit direct en wil het niet zien:
 
 ## Stand van zaken
 
-- `main`: witte versie met losse pagina's. Live.
-- `redesign-v3`: nieuwe versie, gebouwd en bekeken op desktop en mobiel. Nog niet naar `main`.
+- `main` is live met de nieuwe versie (zelfde als `redesign-v3`).
   - Pagina's: Home, Over Sam, Training, Prijzen, Maandrapport (+ voorbeeld), Vragen, Aanmelden.
   - Home volgt de funnel: hero, 3 USP's, verschil met de club, Sam, training, prijzen, maandrapport, aanmelden in stappen, vragen, oproep.
   - De 3 USP's: Sam traint zelf (Aruba, Zuid-Amerikaanse manier van spelen), nooit meer dan 5 kinderen, elke maand een rapport.
   - Geld-terug-garantie op de proeftraining en wachtlijst als een groep vol is (akkoord eigenaar).
-  - Maandrapport heeft een deel voor speler, ouder en trainer, plus vijf vaste metingen.
-  - Aanmeldformulier: plankeuze, dagvoorkeur, wachtlijst. Opent WhatsApp.
-  - Vaste balk onderin op mobiel met WhatsApp en proeftraining.
-- Alles wat verzonnen is staat in `NOG-CHECKEN.md` en de teksten in `src/content/site.ts`.
+  - Voorbeeldrapport is een dashboard: maandkeuze (dec t/m mrt), weergaven voor ouders, speler en trainer, metingen per maand, doelen die automatisch op gehaald/niet gehaald gaan, opslaan als pdf.
+  - Logo: een E waarvan de middelste arm een gele bal aanspeelt (`src/components/logo.tsx`, favicon `src/app/icon.svg`).
+  - Foto van Sam is bijgesneden tot `public/sam-portret.jpg` (gezichten bovenin).
+- Geen gekleurde tekst: tekst is navy, inkt of wit. Geel alleen als vlak of knop.
+- Geen ster- of sparkle-vormen gebruiken: die lezen als AI-icoon.
+- Geen schuin gedraaide kaarten.
+- Alles wat verzonnen is staat in `NOG-CHECKEN.md`; teksten in `src/content/site.ts`, rapportdata in `src/content/rapport-data.ts`.
 
 ## Techniek
 
 - Next.js 16 (App Router), React 19, Tailwind 4. Lees `AGENTS.md` voor je Next-code schrijft.
 - Pagina's staan in `src/app/(site)/`, gedeelde onderdelen in `src/components/`.
 - Kleuren en lettertypes staan in `src/app/globals.css` onder `@theme`.
-- Rapportdata en grafieken: `src/components/rapport.tsx`.
+- Rapportdata: `src/content/rapport-data.ts`. Grafieken: `src/components/rapport.tsx`. Dashboard: `src/components/dashboard.tsx`.
 - Teksten, prijzen, rooster, FAQ: `src/content/site.ts`.
 - Gedeelde blokken (prijskaarten, garantie, vragen): `src/components/blocks.tsx`.
 - Contactgegevens en knopstijlen: `src/components/site.ts`.

@@ -152,11 +152,11 @@ export default function Home() {
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[460px] lg:min-h-[720px]">
             <Image
-              src="/sam.jpg"
+              src="/sam-portret.jpg"
               alt="Sam Eman met een teamgenoot en de beker na een gewonnen finale op Aruba"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[45%_30%]"
+              className="object-cover object-[50%_15%]"
             />
           </div>
           <div className="flex flex-col justify-center px-5 py-14 sm:px-12 lg:px-16 lg:py-20">
@@ -210,8 +210,8 @@ export default function Home() {
             </div>
             <ol className="divide-y divide-line rounded-[24px] bg-cream px-6">
               {opbouw.map((o) => (
-                <li key={o.titel} className="grid grid-cols-[84px_1fr] gap-4 py-4">
-                  <span className="pt-0.5 text-[15px] font-semibold tabular-nums text-navy">{o.min} min</span>
+                <li key={o.titel} className="grid grid-cols-[92px_1fr] gap-4 py-4">
+                  <span className="whitespace-nowrap pt-0.5 text-[15px] font-semibold tabular-nums text-navy">{o.min} min</span>
                   <span>
                     <span className="block font-head text-[17px] font-bold text-ink">{o.titel}</span>
                     <span className="mt-0.5 block text-[15px] leading-snug text-ink/70">{o.tekst}</span>
@@ -247,7 +247,7 @@ export default function Home() {
       <section className="bg-sand py-16 sm:py-24">
         <div className={`${wrap} grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
           <div className="order-2 lg:order-1">
-            <div className="mx-auto max-w-[460px] -rotate-1">
+            <div className="mx-auto max-w-[460px]">
               <RapportKaart />
             </div>
           </div>
