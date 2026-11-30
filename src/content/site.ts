@@ -12,7 +12,7 @@ export const plannen = [
     prijs: "€99",
     eenheid: "per maand",
     perTraining: "± €23 per training",
-    kort: "Voor wie echt beter wil worden. Het voordeligst.",
+    kort: "De meeste ouders kiezen dit. Het voordeligst per training.",
     looptijd: "12 maanden, per maand betalen",
     populair: true,
     inbegrepen: [
@@ -30,7 +30,7 @@ export const plannen = [
     prijs: "€125",
     eenheid: "per maand",
     perTraining: "± €29 per training",
-    kort: "Zelfde training, maandelijks opzegbaar.",
+    kort: "Dezelfde training, elke maand opzegbaar.",
     looptijd: "Per maand opzegbaar",
     populair: false,
     inbegrepen: [
@@ -47,7 +47,7 @@ export const plannen = [
     prijs: "€49",
     eenheid: "per sessie",
     perTraining: "60 minuten één op één",
-    kort: "Alleen met Sam, volledig op maat.",
+    kort: "Een op een met Sam, helemaal op maat.",
     looptijd: "Geen abonnement",
     populair: false,
     inbegrepen: [
@@ -100,7 +100,7 @@ export const opbouw = [
   {
     min: "0 – 10",
     titel: "Bal aan de voet",
-    tekst: "Geen rondjes lopen. Iedereen heeft vanaf de eerste minuut een eigen bal: dribbelen, kappen, draaien.",
+    tekst: "Iedereen heeft vanaf de eerste minuut een eigen bal: dribbelen, kappen, draaien.",
   },
   {
     min: "10 – 25",
@@ -110,7 +110,7 @@ export const opbouw = [
   {
     min: "25 – 40",
     titel: "Een tegen een",
-    tekst: "Durven, proberen, opnieuw proberen. Straatvoetbal zoals op Aruba: wie de bal heeft, gaat erop af.",
+    tekst: "Durven, proberen en opnieuw proberen. Wie de bal heeft, probeert zijn man voorbij te gaan.",
   },
   {
     min: "40 – 50",

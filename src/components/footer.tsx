@@ -13,7 +13,7 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <p className="text-[14px] font-bold uppercase tracking-wider text-sun">Pagina&apos;s</p>
+          <p className="font-head text-[16px] font-bold text-white">Pagina&apos;s</p>
           <ul className="mt-3 space-y-2 text-[15px] text-white/80">
             {[...NAV, { label: "Aanmelden", href: "/aanmelden" }].map((l) => (
               <li key={l.href}>
@@ -25,7 +25,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <p className="text-[14px] font-bold uppercase tracking-wider text-sun">Contact</p>
+          <p className="font-head text-[16px] font-bold text-white">Contact</p>
           <ul className="mt-3 space-y-2 text-[15px] text-white/80">
             <li>
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
@@ -41,7 +41,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <p className="text-[14px] font-bold uppercase tracking-wider text-sun">Training</p>
+          <p className="font-head text-[16px] font-bold text-white">Training</p>
           <ul className="mt-3 space-y-2 text-[15px] text-white/80">
             <li>7 tot 14 jaar</li>
             <li>Maximaal 5 per groep</li>

@@ -30,11 +30,8 @@ export default async function Aanmelden({ searchParams }: { searchParams: Promis
           </p>
 
           <ol className="mt-10 space-y-5">
-            {stappen.map(([t, u], i) => (
-              <li key={t} className="flex gap-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy font-display text-[20px] text-sun">
-                  {i + 1}
-                </span>
+            {stappen.map(([t, u]) => (
+              <li key={t}>
                 <div>
                   <p className="font-head text-[18px] font-bold text-ink">{t}</p>
                   <p className="text-[16px] text-ink/75">{u}</p>

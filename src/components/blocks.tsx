@@ -37,11 +37,6 @@ export function PrijsKaarten({ kort = false }: { kort?: boolean }) {
               pop ? "bg-navy text-white lg:-my-4 lg:py-12" : "bg-white text-ink"
             }`}
           >
-            {pop && (
-              <span className="absolute -top-3.5 left-7 rounded-full bg-sun px-3.5 py-1.5 text-[13px] font-bold text-ink lg:top-5 lg:left-auto lg:right-6">
-                Meest gekozen
-              </span>
-            )}
             <h3 className={`font-head text-[24px] font-extrabold tracking-tight ${pop ? "text-white" : "text-navy"}`}>
               {p.naam}
             </h3>
@@ -81,19 +76,14 @@ export function PrijsKaarten({ kort = false }: { kort?: boolean }) {
 /* Garantie-blok */
 export function Garantie({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex flex-col gap-6 rounded-[24px] border-2 border-dashed border-navy/30 p-7 sm:flex-row sm:items-center sm:p-9 ${className}`}>
-      <div className="grid h-24 w-24 shrink-0 place-items-center rounded-full bg-sun text-center font-display text-[22px] leading-[0.95] text-navy">
-        GELD
-        <br />
-        TERUG
-      </div>
+    <div className={`flex flex-col gap-6 rounded-[24px] bg-white p-7 sm:flex-row sm:items-center sm:p-9 ${className}`}>
       <div className="flex-1">
         <p className="font-head text-[24px] font-extrabold tracking-tight text-navy sm:text-[28px]">
-          Proeftraining niet goed? Dan krijg je je geld terug.
+          Bevalt de proeftraining niet? Dan krijg je je geld terug.
         </p>
         <p className="mt-2 max-w-2xl text-[17px] leading-relaxed text-ink/80">
-          Je betaalt €14,99 voor een uur training. Vond je kind het niets, of jij niet, dan stuur je Sam
-          een bericht en krijg je het hele bedrag terug. Zonder uitleg.
+          Je betaalt €14,99 voor een uur training. Vond je kind het niets, of jij niet, stuur Sam dan
+          een bericht. Je krijgt het hele bedrag terug en hoeft niets uit te leggen.
         </p>
       </div>
       <Link href="/aanmelden" className={`${btn} shrink-0`}>

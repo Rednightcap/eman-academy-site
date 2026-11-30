@@ -42,7 +42,6 @@ export default function OverSam() {
         <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20`}>
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="relative">
-              <div className="absolute -bottom-4 -left-4 h-full w-full rounded-[28px] bg-sun" aria-hidden />
               <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-mist">
                 <Image
                   src="/sam.jpg"
@@ -65,10 +64,9 @@ export default function OverSam() {
             </p>
             <div className="mt-8 space-y-5 text-[18px] leading-relaxed text-ink/85">
               <p>
-                Sam is opgegroeid op Aruba. Vanaf zijn zesde stond hij elke dag op straat te voetballen,
-                tot het donker werd. Daar leerde hij wat je in Zuid-Amerika overal ziet: spelen met
-                plezier, de bal willen hebben en durven een actie te maken. Later speelde hij voor het
-                nationale team van Aruba.
+                Sam is opgegroeid op Aruba. Als kind voetbalde hij elke dag op straat. Daar wordt
+                gespeeld zoals in Zuid-Amerika: met plezier, en iedereen wil de bal hebben. Later
+                speelde hij voor het nationale team van Aruba.
               </p>
               <p>
                 Twee jaar geleden verhuisde hij naar Nederland. Hij voetbalde bij SVV Scheveningen en
@@ -89,7 +87,7 @@ export default function OverSam() {
             <dl className="mt-12 divide-y divide-line border-y border-line">
               {cv.map((item) => (
                 <div key={item.label} className="grid gap-1 py-5 sm:grid-cols-[150px_1fr] sm:gap-6">
-                  <dt className="text-[15px] font-bold uppercase tracking-wider text-navy">{item.label}</dt>
+                  <dt className="text-[16px] font-bold text-navy">{item.label}</dt>
                   <dd className="text-[17px] text-ink/85">{item.value}</dd>
                 </div>
               ))}
@@ -98,27 +96,16 @@ export default function OverSam() {
         </div>
       </section>
 
-      <section className="veld py-16 text-white sm:py-24">
-        <div className={wrap}>
-          <blockquote className="max-w-5xl font-head text-[30px] font-bold leading-[1.15] tracking-tight sm:text-[44px]">
-            “Ik wil dat kinderen de bal <span className="text-sun">willen</span> hebben. Niet dat ze hem
-            zo snel mogelijk kwijt willen.”
-          </blockquote>
-          <p className="mt-6 text-[16px] font-semibold text-white/70">Sam Eman</p>
-        </div>
-      </section>
-
       <section className="py-16 sm:py-24">
         <div className={wrap}>
           <h2 className={`${h2} max-w-3xl text-navy`}>Zo traint Sam</h2>
           <p className={`${lead} mt-5 max-w-2xl text-ink/75`}>
-            Vier dingen die je in elke training terugziet.
+            Dit zie je in elke training terug.
           </p>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {principes.map((p, i) => (
-              <div key={p.titel} className={`rounded-[24px] p-7 ${i === 0 ? "bg-sun" : "bg-cream"}`}>
-                <span className="font-display text-[48px] leading-none text-navy">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-4 font-head text-[22px] font-extrabold tracking-tight text-ink">{p.titel}</h3>
+            {principes.map((p) => (
+              <div key={p.titel} className="rounded-[24px] bg-cream p-7">
+                <h3 className="font-head text-[22px] font-extrabold tracking-tight text-ink">{p.titel}</h3>
                 <p className="mt-2 text-[16px] leading-relaxed text-ink/80">{p.tekst}</p>
               </div>
             ))}
@@ -150,7 +137,7 @@ export default function OverSam() {
         </div>
       </section>
 
-      <Cta titel="Maak kennis met Sam" />
+      <Cta titel="Kom kennismaken met Sam" />
     </>
   );
 }

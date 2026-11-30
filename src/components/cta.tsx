@@ -30,7 +30,7 @@ export default function Cta({
             </div>
           </div>
           <div className="relative hidden min-h-[300px] md:block">
-            <Image src="/hero-bg.jpg" alt="" fill sizes="40vw" className="object-cover object-[30%_center]" />
+            <Image src="/actie.jpg" alt="" fill sizes="40vw" className="object-cover object-[40%_center]" />
           </div>
         </div>
       </div>

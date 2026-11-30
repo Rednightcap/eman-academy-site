@@ -29,12 +29,12 @@ export default function VragenPagina() {
       <section className="pb-10 pt-6">
         <div className={`${wrap} grid gap-12 lg:grid-cols-[260px_1fr] lg:gap-16`}>
           <nav className="lg:sticky lg:top-28 lg:self-start" aria-label="Onderwerpen">
-            <ul className="flex flex-wrap gap-2 lg:flex-col">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 lg:flex-col">
               {faq.map((c) => (
                 <li key={c.cat}>
                   <a
                     href={`#${slug(c.cat)}`}
-                    className="block rounded-full bg-cream px-4 py-2 text-[15px] font-semibold text-navy hover:bg-sun lg:rounded-xl"
+                    className="block py-1 text-[16px] font-semibold text-navy underline decoration-navy/25 underline-offset-4 hover:decoration-navy"
                   >
                     {c.cat}
                   </a>

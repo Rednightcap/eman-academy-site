@@ -32,7 +32,7 @@ Alles hieronder is verzonnen of aangenomen. Teksten staan grotendeels in `src/co
 - Alle cijfers en teksten van "Jayden" zijn voorbeeld
 
 ## Sam
-- Quotes van Sam (home en Over Sam) zijn verzonnen
+- Er staan geen quotes van Sam meer op de site
 - "Twee jaar geleden verhuisd", netwerk ADO/Sparta/Feyenoord: overgenomen van oude site
 
 ## Overig

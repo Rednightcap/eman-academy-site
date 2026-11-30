@@ -20,11 +20,11 @@ export default function Training() {
         <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
           <div>
             <h1 className="font-head text-[44px] font-extrabold leading-[1] tracking-[-0.03em] text-navy sm:text-[62px]">
-              Een uur met de bal. <span className="marker">Vijf spelers.</span> Eén trainer.
+              De training
             </h1>
             <p className={`${lead} mt-6 text-ink/80`}>
-              Er wordt weinig stilgestaan. Elke week staat één vaardigheid centraal, en die oefent je
-              kind net zo lang tot het lukt.
+              Een uur met maximaal vijf spelers. Elke week staat één vaardigheid centraal. Die oefent
+              je kind tot het lukt, en daarna in een partijtje.
             </p>
             <div className="mt-8 grid grid-cols-3 gap-3">
               {[
@@ -85,7 +85,7 @@ export default function Training() {
           <ol className="relative mt-12 grid gap-4 lg:grid-cols-5">
             {opbouw.map((o, i) => (
               <li key={o.titel} className={`flex flex-col rounded-[22px] p-6 ${i === 2 ? "bg-navy text-white" : "bg-cream"}`}>
-                <span className={`font-display text-[30px] leading-none ${i === 2 ? "text-sun" : "text-navy"}`}>
+                <span className={`text-[15px] font-semibold tabular-nums ${i === 2 ? "text-sun" : "text-navy"}`}>
                   {o.min} min
                 </span>
                 <h3 className="mt-4 font-head text-[19px] font-bold leading-tight">{o.titel}</h3>
@@ -112,7 +112,7 @@ export default function Training() {
             </div>
           </div>
           <div className="overflow-hidden rounded-[24px] bg-white">
-            <div className="grid grid-cols-[1fr_1.2fr_1fr_auto] gap-3 bg-navy px-5 py-4 text-[13px] font-bold uppercase tracking-wider text-white/80 sm:px-7">
+            <div className="grid grid-cols-[1fr_1.2fr_1fr_auto] gap-3 bg-navy px-5 py-4 text-[14px] font-bold text-white/85 sm:px-7">
               <span>Dag</span>
               <span>Tijd</span>
               <span>Leeftijd</span>
@@ -129,9 +129,9 @@ export default function Training() {
                   <span className="text-ink/80">{r.groep}</span>
                   <span className="w-[86px] text-right">
                     {r.status === "vol" ? (
-                      <span className="rounded-full bg-mist px-2.5 py-1 text-[13px] font-bold text-ink/60">Wachtlijst</span>
+                      <span className="text-[14px] font-semibold text-ink/55">Wachtlijst</span>
                     ) : (
-                      <span className="rounded-full bg-grass/15 px-2.5 py-1 text-[13px] font-bold text-grass">Plek vrij</span>
+                      <span className="text-[14px] font-bold text-grass">Plek vrij</span>
                     )}
                   </span>
                 </li>
@@ -148,9 +148,7 @@ export default function Training() {
             <ul className="mt-6 space-y-3 text-[17px] text-ink/85">
               {meenemen.map((m) => (
                 <li key={m} className="flex gap-3">
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sun text-navy">
-                    <Check className="h-3.5 w-3.5" />
-                  </span>
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-navy" />
                   {m}
                 </li>
               ))}

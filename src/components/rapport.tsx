@@ -159,7 +159,7 @@ export function RapportKaart({ compact = false }: { compact?: boolean }) {
           <span className="font-semibold text-navy">{speler.maand}</span>
         </p>
       </div>
-      <Radar className={`mx-auto mt-1 w-full ${compact ? "max-w-[230px]" : "max-w-[300px]"}`} />
+      <Radar className={`mx-auto mt-1 w-full ${compact ? "max-w-[190px]" : "max-w-[300px]"}`} />
       {!compact && (
         <div className="mt-1 grid grid-cols-3 gap-3 border-t border-line pt-4 text-center">
           <Feit getal={`${speler.aanwezig}/${speler.sessies}`} tekst="aanwezig" />

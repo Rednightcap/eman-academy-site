@@ -66,17 +66,12 @@ const tafelvragen = [
 
 const sterkste = [...onderdelen].sort((a, b) => b.nu - a.nu)[0];
 const kop = "font-head text-[20px] font-bold tracking-tight text-navy";
-const deelKop = "flex items-center gap-4 px-6 pt-10 sm:px-10";
 
-function DeelLabel({ nr, titel, voor }: { nr: string; titel: string; voor: string }) {
+function DeelLabel({ titel }: { titel: string }) {
   return (
-    <div className={deelKop}>
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-sun font-display text-[24px] text-navy">{nr}</span>
-      <div>
-        <p className="text-[13px] font-bold uppercase tracking-wider text-ink/55">{voor}</p>
-        <h2 className="font-head text-[26px] font-extrabold leading-tight tracking-tight text-ink sm:text-[30px]">{titel}</h2>
-      </div>
-    </div>
+    <h2 className="px-6 pt-10 font-head text-[28px] font-extrabold leading-tight tracking-tight text-ink sm:px-10 sm:text-[32px]">
+      {titel}
+    </h2>
   );
 }
 
@@ -88,7 +83,7 @@ export default function Voorbeeldrapport() {
           <Link href="/rapport" className="text-[15px] font-semibold text-navy hover:underline">
             ← Terug naar maandrapport
           </Link>
-          <p className="rounded-full bg-cream px-3 py-1 text-[13px] text-ink/70">Voorbeeld · naam en cijfers zijn verzonnen</p>
+          <p className="text-[14px] text-ink/70">Dit is een voorbeeld. Naam en cijfers zijn verzonnen.</p>
         </div>
 
         <nav
@@ -128,16 +123,16 @@ export default function Voorbeeldrapport() {
 
           {/* DEEL 1: SPELER */}
           <section id="speler" className="scroll-mt-40 bg-cream pb-10">
-            <DeelLabel nr="1" voor="Voor de speler" titel="Jayden, dit was jouw maand" />
+            <DeelLabel titel="Voor Jayden" />
             <div className="mt-8 grid gap-5 px-6 sm:px-10 md:grid-cols-2">
               <div className="rounded-2xl bg-sun p-6">
-                <p className="text-[13px] font-bold uppercase tracking-wider text-navy/70">Jouw beste moment</p>
+                <h3 className="font-head text-[17px] font-bold text-navy">Jouw beste moment</h3>
                 <p className="mt-2 font-head text-[22px] font-bold leading-snug text-ink">
                   Die goal met links in het partijtje van 22 maart. Precies in de hoek.
                 </p>
               </div>
               <div className="rounded-2xl bg-white p-6">
-                <p className="text-[13px] font-bold uppercase tracking-wider text-navy/70">Mijlpalen</p>
+                <h3 className="font-head text-[17px] font-bold text-navy">Mijlpalen</h3>
                 <ul className="mt-3 space-y-2.5">
                   {mijlpalen.map((m) => (
                     <li key={m.wat} className="flex items-center gap-3 text-[16px]">
@@ -154,13 +149,13 @@ export default function Voorbeeldrapport() {
                 </ul>
               </div>
               <div className="rounded-2xl bg-navy p-6 text-white">
-                <p className="text-[13px] font-bold uppercase tracking-wider text-sun">Jouw uitdaging voor april</p>
+                <h3 className="font-head text-[17px] font-bold text-sun">Jouw uitdaging voor april</h3>
                 <p className="mt-2 font-head text-[22px] font-bold leading-snug">
                   Sprint 20 meter onder de 4,10 seconden. Je zit op 4,12. Dat haal je.
                 </p>
               </div>
               <div className="rounded-2xl bg-white p-6">
-                <p className="text-[13px] font-bold uppercase tracking-wider text-navy/70">Thuis oefenen</p>
+                <h3 className="font-head text-[17px] font-bold text-navy">Thuis oefenen</h3>
                 <ul className="mt-3 space-y-3">
                   {thuis.map((t) => (
                     <li key={t.titel}>
@@ -171,7 +166,7 @@ export default function Voorbeeldrapport() {
                 </ul>
               </div>
             </div>
-            <blockquote className="mx-6 mt-5 rounded-2xl border-l-4 border-sun bg-white p-6 sm:mx-10">
+            <blockquote className="mx-6 mt-5 rounded-2xl bg-white p-6 sm:mx-10">
               <p className="text-[17px] leading-relaxed text-ink/90">
                 “Jayden, je hebt deze maand hard gewerkt en dat zie ik. Blijf die actie naar binnen
                 maken, ook als hij een keer mislukt. In april maken we je linkerbeen net zo goed als
@@ -183,7 +178,7 @@ export default function Voorbeeldrapport() {
 
           {/* DEEL 2: OUDER */}
           <section id="ouder" className="scroll-mt-40 pb-10">
-            <DeelLabel nr="2" voor="Voor ouders" titel="In dertig seconden" />
+            <DeelLabel titel="Voor de ouders" />
             <div className="mt-6 px-6 sm:px-10">
               <p className="max-w-3xl rounded-2xl bg-paper p-6 text-[18px] leading-relaxed text-ink/90">
                 Jayden had een sterke maand. Hij was er elke training en zijn gemiddelde ging van{" "}
@@ -237,7 +232,7 @@ export default function Voorbeeldrapport() {
 
           {/* DEEL 3: TRAINER */}
           <section id="trainer" className="scroll-mt-40 border-t border-line pb-10">
-            <DeelLabel nr="3" voor="Voor de trainer" titel="Cijfers, metingen en plan" />
+            <DeelLabel titel="Voor de trainer" />
             <div className="mt-8 grid gap-8 px-6 sm:px-10 md:grid-cols-2 md:items-center">
               <div>
                 <Radar className="mx-auto w-full max-w-[340px]" />
@@ -263,7 +258,7 @@ export default function Voorbeeldrapport() {
               <h3 className={kop}>Metingen</h3>
               <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
                 <table className="w-full text-left text-[14px] sm:text-[15px]">
-                  <thead className="bg-paper text-[13px] uppercase tracking-wider text-ink/60">
+                  <thead className="bg-paper text-[14px] text-ink/65">
                     <tr>
                       <th className="px-3 py-3 sm:px-5 font-bold">Test</th>
                       <th className="px-3 py-3 sm:px-5 font-bold">Februari</th>
@@ -316,7 +311,7 @@ export default function Voorbeeldrapport() {
               <h3 className={kop}>Waar we aan werken</h3>
               <dl className="mt-4 grid gap-6 md:grid-cols-3">
                 {werkpunten.map((w) => (
-                  <div key={w.titel} className="border-t-4 border-sun pt-3">
+                  <div key={w.titel} className="rounded-2xl bg-paper p-5">
                     <dt className="text-[16px] font-bold text-ink">{w.titel}</dt>
                     <dd className="mt-1.5 text-[15px] leading-relaxed text-ink/80">{w.tekst}</dd>
                   </div>
@@ -326,7 +321,7 @@ export default function Voorbeeldrapport() {
           </section>
 
           <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-paper px-6 py-6 text-[15px] sm:px-10">
-            <span className="font-semibold text-navy">Sam Eman, trainer</span>
+            <span className="font-semibold text-navy">Sam Eman</span>
             <span className="text-ink/60">Volgend rapport: begin mei</span>
           </footer>
         </article>

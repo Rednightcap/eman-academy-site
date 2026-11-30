@@ -29,11 +29,11 @@ export default function Prijzen() {
       <section className="pb-12 pt-10 sm:pt-14">
         <div className={wrap}>
           <h1 className="max-w-4xl font-head text-[44px] font-extrabold leading-[1] tracking-[-0.03em] text-navy sm:text-[62px]">
-            Wat kost het?
+            Prijzen
           </h1>
           <p className={`${lead} mt-6 max-w-2xl text-ink/80`}>
             Iedereen begint met een proeftraining. Daarna kies je een van de drie mogelijkheden
-            hieronder. Geen inschrijfgeld, geen verborgen kosten.
+            hieronder. Er is geen inschrijfgeld.
           </p>
         </div>
       </section>
@@ -43,8 +43,7 @@ export default function Prijzen() {
         <div className={wrap}>
           <div className="grid overflow-hidden rounded-[28px] bg-sun md:grid-cols-[auto_1fr_auto] md:items-center">
             <div className="bg-navy px-8 py-8 text-center md:py-10">
-              <p className="text-[14px] font-bold uppercase tracking-wider text-sun">Stap 1</p>
-              <p className="mt-1 font-display text-[80px] leading-[0.85] text-white">€14,99</p>
+              <p className="font-display text-[80px] leading-[0.85] text-white">€14,99</p>
               <p className="mt-1 text-[14px] font-semibold text-white/75">eenmalig</p>
             </div>
             <div className="px-8 py-8">
@@ -75,7 +74,7 @@ export default function Prijzen() {
       {/* PLANNEN */}
       <section className="bg-cream py-16 sm:py-24">
         <div className={wrap}>
-          <h2 className={`${h2} text-navy`}>Stap 2: kies hoe je verder wilt</h2>
+          <h2 className={`${h2} text-navy`}>Daarna kies je hoe je verder wilt</h2>
           <p className={`${lead} mt-4 max-w-2xl text-ink/75`}>
             Je hoeft pas te kiezen na de proeftraining. Sam geeft advies, jij beslist.
           </p>
@@ -95,7 +94,7 @@ export default function Prijzen() {
                 <thead>
                   <tr className="bg-navy text-white">
                     <th className="p-4 font-semibold sm:px-6" />
-                    <th className="p-4 font-bold text-sun sm:px-6">Jaarplan</th>
+                    <th className="p-4 font-bold sm:px-6">Jaarplan</th>
                     <th className="p-4 font-bold sm:px-6">Flex</th>
                     <th className="p-4 font-bold sm:px-6">Privé</th>
                   </tr>

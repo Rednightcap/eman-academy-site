@@ -39,9 +39,7 @@ Lees dit eerst. Werk dit bestand bij als er iets verandert.
 
 ## Verzonnen, nog te checken met Sam
 
-- Trainingstijden ("doordeweeks na schooltijd en zaterdagochtend") en de locatie.
-- Opbouw van een training (10 min warming-up, 20 techniek, 15 duels, 15 partijspel).
-- Veelgestelde vragen op de trainingspagina.
+- Rooster, locatie, opbouw van de training, FAQ, extra voorwaarden. Volledige lijst: `NOG-CHECKEN.md`.
 - De testimonial van de vader is een placeholder. Die blijft staan tot er echte zijn.
 - Alle namen en cijfers in het voorbeeldrapport.
 
@@ -75,14 +73,16 @@ De eigenaar herkent dit direct en wil het niet zien:
 
 ## Stand van zaken
 
-- `main`: witte versie met losse pagina's (Home, Over Sam, Training, Prijzen, Maandrapport, Aanmelden). Live.
-- `redesign-v3`: onaf. Beige en geel, breder, nieuwe homepage en gele oproep onderaan. Typecheck slaagt, niet gebouwd of bekeken.
-- Feedback op `main` die nog verwerkt moet worden:
-  - Te wit en te saai, te veel op Real Madrid gebaseerd.
-  - Alles mag breder, Sam mag groter in beeld.
-  - De oproep onderaan had dezelfde kleur als de footer. Daar moet verschil tussen zitten.
-  - Het maandrapport is te leeg. Meer inhoud, gedacht vanuit speler, ouder en coach.
-  - Opzet als funnel met 3 USP's (zie boven).
+- `main`: witte versie met losse pagina's. Live.
+- `redesign-v3`: nieuwe versie, gebouwd en bekeken op desktop en mobiel. Nog niet naar `main`.
+  - Pagina's: Home, Over Sam, Training, Prijzen, Maandrapport (+ voorbeeld), Vragen, Aanmelden.
+  - Home volgt de funnel: hero, 3 USP's, verschil met de club, Sam, training, prijzen, maandrapport, aanmelden in stappen, vragen, oproep.
+  - De 3 USP's: Sam traint zelf (Aruba, Zuid-Amerikaanse manier van spelen), nooit meer dan 5 kinderen, elke maand een rapport.
+  - Geld-terug-garantie op de proeftraining en wachtlijst als een groep vol is (akkoord eigenaar).
+  - Maandrapport heeft een deel voor speler, ouder en trainer, plus vijf vaste metingen.
+  - Aanmeldformulier: plankeuze, dagvoorkeur, wachtlijst. Opent WhatsApp.
+  - Vaste balk onderin op mobiel met WhatsApp en proeftraining.
+- Alles wat verzonnen is staat in `NOG-CHECKEN.md` en de teksten in `src/content/site.ts`.
 
 ## Techniek
 
@@ -90,4 +90,6 @@ De eigenaar herkent dit direct en wil het niet zien:
 - Pagina's staan in `src/app/(site)/`, gedeelde onderdelen in `src/components/`.
 - Kleuren en lettertypes staan in `src/app/globals.css` onder `@theme`.
 - Rapportdata en grafieken: `src/components/rapport.tsx`.
+- Teksten, prijzen, rooster, FAQ: `src/content/site.ts`.
+- Gedeelde blokken (prijskaarten, garantie, vragen): `src/components/blocks.tsx`.
 - Contactgegevens en knopstijlen: `src/components/site.ts`.

@@ -68,11 +68,11 @@ export default function Rapport() {
         <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16`}>
           <div>
             <h1 className="font-head text-[44px] font-extrabold leading-[1] tracking-[-0.03em] text-navy sm:text-[62px]">
-              Je ziet <span className="marker">wat</span> je kind leert. Elke maand.
+              Het maandrapport
             </h1>
             <p className={`${lead} mt-6 text-ink/80`}>
-              Na elke maand schrijft Sam een rapport. Zo weet je wat er op het veld gebeurt, ook als
-              je er niet bij staat. En je kind ziet zelf dat het beter wordt.
+              Na elke maand schrijft Sam een rapport over je kind. Je leest wat er op het veld
+              gebeurt, ook als je er niet bij staat. En je kind ziet zelf dat het beter wordt.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/rapport/voorbeeld" className={btn}>
@@ -91,10 +91,10 @@ export default function Rapport() {
 
       <section className="bg-cream py-16 sm:py-24">
         <div className={wrap}>
-          <h2 className={`${h2} max-w-3xl text-navy`}>Eén rapport, drie lezers</h2>
+          <h2 className={`${h2} max-w-3xl text-navy`}>Voor de speler, de ouder en de trainer</h2>
           <p className={`${lead} mt-5 max-w-2xl text-ink/75`}>
-            Een kind, een ouder en een trainer willen elk iets anders weten. Daarom heeft het rapport
-            voor elk een eigen deel.
+            Een kind wil iets anders weten dan een ouder. Daarom heeft het rapport voor elk een eigen
+            deel.
           </p>
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {lezers.map((l) => (
@@ -102,7 +102,7 @@ export default function Rapport() {
                 <h3 className="font-head text-[26px] font-extrabold tracking-tight">{l.wie}</h3>
                 <p className="mt-1 font-head text-[18px] font-semibold opacity-75">{l.vraag}</p>
                 <p className="mt-4 text-[16px] leading-relaxed opacity-85">{l.tekst}</p>
-                <ul className="mt-6 space-y-2.5 border-t border-current/15 pt-5 text-[15px]">
+                <ul className="mt-6 space-y-2.5 text-[15px]">
                   {l.punten.map((p) => (
                     <li key={p} className="flex gap-3">
                       <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden />
@@ -119,17 +119,17 @@ export default function Rapport() {
       <section className="py-16 sm:py-24">
         <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16`}>
           <div>
-            <h2 className={`${h2} text-navy`}>Gemeten, niet gegokt</h2>
+            <h2 className={`${h2} text-navy`}>Elke maand dezelfde metingen</h2>
             <p className={`${lead} mt-5 text-ink/75`}>
-              Elke maand doet je kind dezelfde vijf tests. Zo zie je niet alleen wat Sam vindt, maar
-              ook wat de stopwatch zegt.
+              Elke maand doet je kind dezelfde vijf tests. Zo zie je naast het oordeel van Sam ook wat
+              de stopwatch zegt.
             </p>
           </div>
           <div className="overflow-hidden rounded-[24px] bg-cream">
-            <div className="grid grid-cols-[1.4fr_1fr_1fr] bg-navy px-5 py-4 text-[13px] font-bold uppercase tracking-wider text-white/80 sm:px-7">
+            <div className="grid grid-cols-[1.4fr_1fr_1fr] bg-navy px-5 py-4 text-[14px] font-bold text-white/85 sm:px-7">
               <span>Test</span>
               <span>Februari</span>
-              <span className="text-sun">Maart</span>
+              <span>Maart</span>
             </div>
             {metingen.map((m) => (
               <div key={m.test} className="grid grid-cols-[1.4fr_1fr_1fr] items-center border-t border-line px-5 py-4 sm:px-7">
@@ -153,10 +153,9 @@ export default function Rapport() {
         <div className={wrap}>
           <h2 className={h2}>Zo gaat het in een jaar</h2>
           <ol className="mt-12 grid gap-4 md:grid-cols-5">
-            {jaar.map((j, i) => (
-              <li key={j.wanneer} className="relative border-t-4 border-sun pt-5">
-                <span className="font-display text-[20px] tracking-wide text-sun">{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-1 font-head text-[20px] font-bold">{j.wanneer}</p>
+            {jaar.map((j) => (
+              <li key={j.wanneer} className="rounded-[20px] bg-white/[0.06] p-5">
+                <p className="font-head text-[20px] font-bold">{j.wanneer}</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-white/80">{j.wat}</p>
               </li>
             ))}
