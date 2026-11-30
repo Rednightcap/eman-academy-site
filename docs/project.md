@@ -80,7 +80,7 @@ De eigenaar herkent dit direct en wil het niet zien:
   - Geld-terug-garantie op de proeftraining en wachtlijst als een groep vol is (akkoord eigenaar).
   - Voorbeeldrapport is een dashboard: maandkeuze (dec t/m mrt), weergaven voor ouders, speler en trainer, metingen per maand, doelen die automatisch op gehaald/niet gehaald gaan, opslaan als pdf.
   - Logo: een E waarvan de middelste arm een gele bal aanspeelt (`src/components/logo.tsx`, favicon `src/app/icon.svg`).
-  - Foto van Sam is bijgesneden tot `public/sam-portret.jpg` (gezichten bovenin).
+  - Foto van Sam (`sam.jpg`) staat overal onbijgesneden, in de eigen verhouding. Niet inzoomen.
 - Geen gekleurde tekst: tekst is navy, inkt of wit. Geel alleen als vlak of knop.
 - Geen ster- of sparkle-vormen gebruiken: die lezen als AI-icoon.
 - Geen schuin gedraaide kaarten.

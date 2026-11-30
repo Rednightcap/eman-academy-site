@@ -42,14 +42,14 @@ export default function OverSam() {
         <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20`}>
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="relative">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-mist">
+              <div className="relative aspect-[946/1254] overflow-hidden rounded-[28px] bg-mist">
                 <Image
-                  src="/sam-portret.jpg"
+                  src="/sam.jpg"
                   alt="Sam Eman met een teamgenoot en de beker na een gewonnen finale op Aruba"
                   fill
                   priority
                   sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover object-top"
+                  className="object-cover"
                 />
               </div>
             </div>

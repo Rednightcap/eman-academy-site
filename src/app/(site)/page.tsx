@@ -148,18 +148,18 @@ export default function Home() {
       </section>
 
       {/* SAM */}
-      <section className="bg-navy text-white">
-        <div className="grid lg:grid-cols-2">
-          <div className="relative min-h-[460px] lg:min-h-[720px]">
+      <section className="bg-navy py-16 text-white sm:py-24">
+        <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[0.85fr_1fr] lg:gap-20`}>
+          <div className="relative mx-auto aspect-[946/1254] w-full max-w-[560px] overflow-hidden rounded-[24px]">
             <Image
-              src="/sam-portret.jpg"
+              src="/sam.jpg"
               alt="Sam Eman met een teamgenoot en de beker na een gewonnen finale op Aruba"
               fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[50%_15%]"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="object-cover"
             />
           </div>
-          <div className="flex flex-col justify-center px-5 py-14 sm:px-12 lg:px-16 lg:py-20">
+          <div className="flex flex-col justify-center">
             <h2 className={h2}>Sam Eman</h2>
             <div className="mt-6 max-w-xl space-y-4 text-[18px] leading-relaxed text-white/85">
               <p>
