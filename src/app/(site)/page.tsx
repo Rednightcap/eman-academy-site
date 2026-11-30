@@ -91,7 +91,7 @@ export default function Home() {
               </dl>
             </article>
 
-            <article className="flex flex-col rounded-[24px] bg-sun p-7 sm:p-8">
+            <article className="flex flex-col rounded-[24px] bg-sand p-7 sm:p-8">
               <h3 className="font-head text-[26px] font-extrabold leading-tight tracking-tight text-ink">
                 Nooit meer dan vijf kinderen
               </h3>
@@ -99,9 +99,24 @@ export default function Home() {
                 Je kind hoeft niet in de rij te wachten. Het is de hele training aan de bal en krijgt
                 aanwijzingen die over hem of haar gaan.
               </p>
-              <p className="mt-auto pt-6 font-display text-[150px] leading-[0.75] text-navy" aria-hidden>
-                5
-              </p>
+              <div className="mt-auto space-y-5 pt-8" aria-label="Bij Sam 5 spelers per trainer, op de club vaak 18">
+                <div>
+                  <p className="text-[14px] font-semibold text-ink">Bij Sam: 5</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <span key={i} className="h-5 w-5 rounded-full bg-navy" />
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[14px] font-semibold text-ink/60">Op de club: vaak 18</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {Array.from({ length: 18 }).map((_, i) => (
+                      <span key={i} className="h-5 w-5 rounded-full border-2 border-navy/25" />
+                    ))}
+                  </div>
+                </div>
+              </div>
             </article>
 
             <article className="flex flex-col rounded-[24px] bg-white p-7 sm:p-8">

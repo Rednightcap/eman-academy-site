@@ -17,7 +17,6 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold transition-colors";
 export const btn = `${base} bg-navy text-white hover:bg-navy-light`;
 export const btnLight = `${base} bg-cream text-navy hover:bg-white`;
-export const btnSun = `${base} bg-sun text-ink hover:bg-[#ffd648]`;
 export const btnGhost = `${base} border-2 border-navy/25 text-navy hover:border-navy`;
 export const btnGhostLight = `${base} border-2 border-white/35 text-white hover:border-white`;
 export const textLink =

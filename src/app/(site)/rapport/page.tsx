@@ -15,7 +15,7 @@ const lezers = [
   {
     wie: "De speler",
     vraag: "“Word ik beter?”",
-    kleur: "bg-sun",
+    kleur: "bg-sand",
     tekst: "Een eigen pagina in gewone taal. Kinderen lezen hem zelf en willen volgende maand een hoger cijfer.",
     punten: [
       "Je sterkste moment van de maand",

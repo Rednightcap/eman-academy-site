@@ -45,7 +45,7 @@ Lees dit eerst. Werk dit bestand bij als er iets verandert.
 
 ## Stijl
 
-- Niet te wit. Beige achtergrond (`paper`), het blauw van de oude site (`navy`), een beetje geel (`sun`).
+- Niet te wit. Beige achtergrond (`paper`), het blauw van de oude site (`navy`), geen geel (eigenaar wil het niet).
 - Breed opgezet, met grote foto's. Het moet leven hebben en niet saai zijn.
 - Meerdere pagina's. Niet alles op één pagina.
 - Het maandrapport is een eigen pagina met een voorbeeld, en je moet terug kunnen.
@@ -79,9 +79,10 @@ De eigenaar herkent dit direct en wil het niet zien:
   - De 3 USP's: Sam traint zelf (Aruba, Zuid-Amerikaanse manier van spelen), nooit meer dan 5 kinderen, elke maand een rapport.
   - Geld-terug-garantie op de proeftraining en wachtlijst als een groep vol is (akkoord eigenaar).
   - Voorbeeldrapport is een dashboard: maandkeuze (dec t/m mrt), weergaven voor ouders, speler en trainer, metingen per maand, doelen die automatisch op gehaald/niet gehaald gaan, opslaan als pdf.
-  - Logo: een E waarvan de middelste arm een gele bal aanspeelt (`src/components/logo.tsx`, favicon `src/app/icon.svg`).
+  - Logo: clubwapen (schild met middenlijn, middencirkel en E) plus woordmerk in Bebas (`src/components/logo.tsx`, favicon `src/app/icon.svg`).
   - Foto van Sam (`sam.jpg`) staat overal onbijgesneden, in de eigen verhouding. Niet inzoomen.
-- Geen gekleurde tekst: tekst is navy, inkt of wit. Geel alleen als vlak of knop.
+- Geen geel meer, nergens. Kleuren: beige (paper, cream, sand), navy en wit.
+- Geen gekleurde tekst: tekst is navy, inkt of wit.
 - Geen ster- of sparkle-vormen gebruiken: die lezen als AI-icoon.
 - Geen schuin gedraaide kaarten.
 - Alles wat verzonnen is staat in `NOG-CHECKEN.md`; teksten in `src/content/site.ts`, rapportdata in `src/content/rapport-data.ts`.

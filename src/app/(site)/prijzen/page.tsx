@@ -41,7 +41,7 @@ export default function Prijzen() {
       {/* PROEFTRAINING */}
       <section className="pb-14">
         <div className={wrap}>
-          <div className="grid overflow-hidden rounded-[28px] bg-sun md:grid-cols-[auto_1fr_auto] md:items-center">
+          <div className="grid overflow-hidden rounded-[28px] bg-white md:grid-cols-[auto_1fr_auto] md:items-center">
             <div className="bg-navy px-8 py-8 text-center md:py-10">
               <p className="font-display text-[80px] leading-[0.85] text-white">€14,99</p>
               <p className="mt-1 text-[14px] font-semibold text-white/75">eenmalig</p>

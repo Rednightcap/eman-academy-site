@@ -16,7 +16,6 @@
   --color-paper: #efe7d8;
   --color-sand: #e5d9c3;
   --color-cream: #f8f3ea;
-  --color-sun: #f6c425;
   --color-mist: #e7dcc8;
   --color-line: #d6c8ae;
   --color-grass: #2f7a4b;
@@ -48,8 +47,8 @@ body {
 }
 
 ::selection {
-  background: #f6c425;
-  color: #16191f;
+  background: #163763;
+  color: #ffffff;
 }
 
 /* Scroll-triggered animations (voorbeeldrapport) */
@@ -85,15 +84,6 @@ input[type='number'] { -moz-appearance: textfield; }
 }
 
 
-/* Gele marker-streep onder een woord */
-.marker {
-  background-image: linear-gradient(transparent 62%, #f6c425 62%, #f6c425 92%, transparent 92%);
-  padding: 0 0.08em;
-}
-.marker-navy {
-  background-image: linear-gradient(transparent 62%, rgba(246,196,37,0.55) 62%, rgba(246,196,37,0.55) 92%, transparent 92%);
-  padding: 0 0.08em;
-}
 /* Grasstrepen als achtergrond */
 .veld {
   background-color: #163763;

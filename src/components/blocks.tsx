@@ -62,7 +62,7 @@ export function PrijsKaarten({ kort = false }: { kort?: boolean }) {
             )}
             <Link
               href={`/aanmelden?plan=${p.id}`}
-              className={`mt-8 ${pop ? "inline-flex items-center justify-center rounded-full bg-sun px-6 py-3.5 text-[15px] font-bold text-ink hover:bg-[#ffd648]" : btnGhost}`}
+              className={`mt-8 ${pop ? "inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-[15px] font-bold text-navy hover:bg-cream" : btnGhost}`}
             >
               {p.id === "prive" ? "Privétraining aanvragen" : "Begin met een proeftraining"}
             </Link>
