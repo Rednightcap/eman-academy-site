@@ -3,27 +3,31 @@
 @import "tailwindcss/utilities" layer(utilities);
 
 @theme inline {
-  --color-navy: #1a3a6b;
-  --color-navy-light: #264d8a;
+  --color-navy: #163763;
+  --color-navy-light: #21497f;
+  --color-navy-deep: #0f2645;
   --color-accent: #3b7dd8;
   --color-dark: #0a0a0a;
   --color-card: #111111;
   --color-card-alt: #141414;
   --color-border: #1a1a1a;
   --color-muted: #666666;
-  --color-ink: #14181f;
-  --color-paper: #f4f1ea;
-  --color-sun: #ffd100;
-  --color-mist: #ece7dc;
-  --color-line: #ddd7ca;
+  --color-ink: #16191f;
+  --color-paper: #efe7d8;
+  --color-sand: #e5d9c3;
+  --color-cream: #f8f3ea;
+  --color-sun: #f6c425;
+  --color-mist: #e7dcc8;
+  --color-line: #d6c8ae;
+  --color-grass: #2f7a4b;
   --font-head: var(--font-archivo);
   --font-display: var(--font-bebas);
   --font-body: var(--font-inter);
 }
 
 :root {
-  --background: #f4f1ea;
-  --foreground: #14181f;
+  --background: #efe7d8;
+  --foreground: #16191f;
 }
 
 * {
@@ -44,8 +48,8 @@ body {
 }
 
 ::selection {
-  background: #1a3a6b;
-  color: white;
+  background: #f6c425;
+  color: #16191f;
 }
 
 /* Scroll-triggered animations (voorbeeldrapport) */
@@ -80,3 +84,19 @@ input[type='number'] { -moz-appearance: textfield; }
   outline-offset: 2px;
 }
 
+
+/* Gele marker-streep onder een woord */
+.marker {
+  background-image: linear-gradient(transparent 62%, #f6c425 62%, #f6c425 92%, transparent 92%);
+  padding: 0 0.08em;
+}
+.marker-navy {
+  background-image: linear-gradient(transparent 62%, rgba(246,196,37,0.55) 62%, rgba(246,196,37,0.55) 92%, transparent 92%);
+  padding: 0 0.08em;
+}
+/* Grasstrepen als achtergrond */
+.veld {
+  background-color: #163763;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 80px, transparent 80px 160px);
+}
+details > summary::-webkit-details-marker { display: none; }
