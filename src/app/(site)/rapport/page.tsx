@@ -21,7 +21,7 @@ export default function Rapport() {
   return (
     <>
       <section className="px-5 py-12 sm:px-8 sm:py-16">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
             <h1 className="font-head text-[36px] font-extrabold leading-[1.08] tracking-tight text-navy sm:text-[46px]">
               Het maandrapport

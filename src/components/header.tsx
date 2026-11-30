@@ -10,8 +10,8 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-[72px] sm:px-8">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[72px] sm:px-8">
         <Link href="/" onClick={() => setOpen(false)} className="font-head text-[22px] font-extrabold tracking-tight text-navy">
           Eman Academy
         </Link>
@@ -50,7 +50,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-line bg-white px-5 pb-6 md:hidden" aria-label="Hoofdmenu">
+        <nav className="border-t border-line bg-paper px-5 pb-6 md:hidden" aria-label="Hoofdmenu">
           {[{ label: "Home", href: "/" }, ...NAV].map((l) => (
             <Link
               key={l.href}

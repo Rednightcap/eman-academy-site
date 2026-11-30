@@ -40,7 +40,7 @@ const plans = [
 export default function Prijzen() {
   return (
     <section className="px-5 py-12 sm:px-8 sm:py-16">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <h1 className="font-head text-[36px] font-extrabold leading-[1.08] tracking-tight text-navy sm:text-[46px]">
           Prijzen
         </h1>
@@ -79,7 +79,7 @@ export default function Prijzen() {
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-xl bg-mist p-7 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-xl bg-white p-7 sm:flex-row sm:items-center">
           <div>
             <p className="font-head text-[20px] font-bold text-ink">Proeftraining voor €14,99</p>
             <p className="mt-1 text-[16px] text-ink/75">

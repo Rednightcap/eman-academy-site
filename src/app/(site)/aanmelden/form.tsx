@@ -11,7 +11,7 @@ const keuzes = [
 ];
 
 const field =
-  "w-full rounded-md border border-[#c3cad5] bg-white px-4 py-3 text-[16px] text-ink placeholder:text-ink/45 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20";
+  "w-full rounded-md border border-[#c3cad5] bg-paper px-4 py-3 text-[16px] text-ink placeholder:text-ink/45 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20";
 const label = "mb-1.5 block text-[15px] font-semibold text-ink";
 
 export default function AanmeldForm() {

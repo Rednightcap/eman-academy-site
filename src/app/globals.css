@@ -12,15 +12,17 @@
   --color-border: #1a1a1a;
   --color-muted: #666666;
   --color-ink: #14181f;
-  --color-mist: #f3f5f8;
-  --color-line: #e2e6ec;
+  --color-paper: #f4f1ea;
+  --color-sun: #ffd100;
+  --color-mist: #ece7dc;
+  --color-line: #ddd7ca;
   --font-head: var(--font-archivo);
   --font-display: var(--font-bebas);
   --font-body: var(--font-inter);
 }
 
 :root {
-  --background: #ffffff;
+  --background: #f4f1ea;
   --foreground: #14181f;
 }
 

@@ -16,7 +16,7 @@ const stappen = [
 export default function Aanmelden() {
   return (
     <section className="px-5 py-12 sm:px-8 sm:py-16">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
           <h1 className="font-head text-[36px] font-extrabold leading-[1.08] tracking-tight text-navy sm:text-[46px]">
             Aanmelden
@@ -44,7 +44,7 @@ export default function Aanmelden() {
           </p>
         </div>
 
-        <div className="rounded-2xl bg-mist p-6 sm:p-9">
+        <div className="rounded-2xl bg-white p-6 sm:p-9">
           <AanmeldForm />
         </div>
       </div>

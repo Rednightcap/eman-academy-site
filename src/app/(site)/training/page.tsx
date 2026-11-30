@@ -45,7 +45,7 @@ export default function Training() {
   return (
     <>
       <section className="px-5 pt-12 sm:px-8 sm:pt-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <h1 className="font-head text-[36px] font-extrabold leading-[1.08] tracking-tight text-navy sm:text-[46px]">
               De training
@@ -69,7 +69,7 @@ export default function Training() {
       </section>
 
       <section className="px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <h2 className={h2}>Voor wie</h2>
             <div className="mt-4 space-y-4 text-[17px] leading-relaxed text-ink/85">
@@ -99,8 +99,8 @@ export default function Training() {
         </div>
       </section>
 
-      <section className="bg-mist px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-6xl">
+      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-7xl">
           <h2 className={h2}>Hoe een training gaat</h2>
           <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-ink/80">
             De inhoud wisselt per week, de opbouw is meestal zo.

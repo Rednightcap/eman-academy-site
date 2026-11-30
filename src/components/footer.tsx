@@ -4,7 +4,7 @@ import { INSTAGRAM_URL, NAV, WHATSAPP_DISPLAY, WHATSAPP_URL } from "./site";
 export default function Footer() {
   return (
     <footer className="bg-navy text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-head text-[22px] font-extrabold tracking-tight">Eman Academy</p>
           <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-white/80">
@@ -41,7 +41,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-1 px-5 py-5 text-[13px] text-white/70 sm:flex-row sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-1 px-5 py-5 text-[13px] text-white/70 sm:flex-row sm:px-8">
           <span>© 2026 Eman Academy</span>
           <span>Een Catalina Group onderneming</span>
         </div>

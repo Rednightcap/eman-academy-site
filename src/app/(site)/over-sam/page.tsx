@@ -17,7 +17,7 @@ export default function OverSam() {
   return (
     <>
       <section className="px-5 py-12 sm:px-8 sm:py-16">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-mist lg:sticky lg:top-28 lg:self-start">
             <Image
               src="/sam.jpg"

@@ -13,6 +13,8 @@ export const NAV = [
 export const btn =
   "inline-flex items-center justify-center rounded-md bg-navy px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-navy-light";
 export const btnLight =
-  "inline-flex items-center justify-center rounded-md bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:bg-mist";
+  "inline-flex items-center justify-center rounded-md bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:bg-paper";
+export const btnSun =
+  "inline-flex items-center justify-center rounded-md bg-sun px-6 py-3.5 text-[15px] font-semibold text-ink transition-colors hover:bg-white";
 export const textLink =
   "font-semibold text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy";
