@@ -11,6 +11,11 @@
   --color-card-alt: #141414;
   --color-border: #1a1a1a;
   --color-muted: #666666;
+  --color-paper: #f4f1ea;
+  --color-ink: #0a1a33;
+  --color-blue: #1f5bff;
+  --color-blue-dark: #1747cc;
+  --color-sun: #ffd100;
   --font-display: var(--font-bebas);
   --font-body: var(--font-inter);
 }
@@ -118,3 +123,17 @@ input[type='number'] { -moz-appearance: textfield; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #0a0a0a; }
 ::-webkit-scrollbar-thumb { background: #1a3a6b; border-radius: 3px; }
+
+/* Homepage marquee band */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+.home ::selection { background: #ffd100; color: #0a1a33; }
+.home :focus-visible { outline: 3px solid #1f5bff; outline-offset: 3px; }

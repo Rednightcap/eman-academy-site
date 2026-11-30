@@ -1,76 +1,43 @@
 "use client";
 
-import { useState, useEffect, useRef, type FormEvent, type ReactNode } from "react";
+import { useState, useEffect, type FormEvent, type ReactNode } from "react";
 
 /* ═══════════════════════════════════════════════════════════
-   HOOKS
+   BASIS
    ═══════════════════════════════════════════════════════════ */
 
-function useScrollReveal() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.querySelectorAll(".fade-up").forEach((child) =>
-            child.classList.add("visible")
-          );
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  return ref;
-}
+const WHATSAPP_URL = "https://wa.me/31600000000"; // TODO: echt nummer van Sam invullen
 
-function Section({
-  children,
-  className = "",
-  id,
-}: {
-  children: ReactNode;
-  className?: string;
-  id?: string;
-}) {
-  const ref = useScrollReveal();
+function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
-    <section id={id} ref={ref} className={className}>
-      {children}
-    </section>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════
-   COMPONENTS
-   ═══════════════════════════════════════════════════════════ */
-
-function SectionLabel({ children }: { children: ReactNode }) {
-  return (
-    <p className="fade-up mb-3 text-[11px] font-semibold uppercase tracking-[0.35em] text-accent sm:text-xs">
+    <p
+      className={`mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] ${
+        dark ? "text-sun" : "text-blue"
+      }`}
+    >
+      <span className={`h-2 w-2 ${dark ? "bg-sun" : "bg-blue"}`} />
       {children}
     </p>
   );
 }
 
-function SectionHeadline({
-  white,
-  blue,
-}: {
-  white: string;
-  blue: string;
-}) {
+function Check({ dark = false }: { dark?: boolean }) {
   return (
-    <h2 className="fade-up fade-up-delay-1 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.05] tracking-wide">
-      {white}{" "}
-      <span className="text-accent">{blue}</span>
-    </h2>
+    <span
+      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+        dark ? "bg-sun text-ink" : "bg-blue/10 text-blue"
+      }`}
+      aria-hidden
+    >
+      ✓
+    </span>
   );
 }
+
+const btnPrimary =
+  "inline-flex items-center justify-center gap-2 rounded-full bg-blue px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-blue-dark";
+const btnGhost =
+  "inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink/15 px-7 py-[14px] text-sm font-bold text-ink transition hover:border-ink";
 
 /* ═══════════════════════════════════════════════════════════
    NAVBAR
@@ -81,14 +48,17 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handle = () => setScrolled(window.scrollY > 50);
+    const handle = () => setScrolled(window.scrollY > 10);
+    handle();
     window.addEventListener("scroll", handle, { passive: true });
     return () => window.removeEventListener("scroll", handle);
   }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [menuOpen]);
 
   const links = [
@@ -96,109 +66,69 @@ function Navbar() {
     { label: "Training", href: "#waarom" },
     { label: "Prijzen", href: "#prijzen" },
     { label: "Rapport", href: "/rapport" },
-    { label: "Aanmelden", href: "#aanmelden" },
   ];
 
   return (
-    <>
-      <nav
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "bg-[#0a0a0a]/90 shadow-[0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-xl"
-            : "bg-transparent"
-        }`}
-      >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8">
-          <a
-            href="#"
-            className="font-display text-xl tracking-[0.2em] text-white sm:text-2xl"
-          >
-            EMAN ACADEMY
-          </a>
-
-          {/* Desktop */}
-          <div className="hidden items-center gap-8 lg:flex">
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="text-[13px] font-medium uppercase tracking-[0.15em] text-white/60 transition-colors duration-300 hover:text-white"
-              >
-                {l.label}
-              </a>
-            ))}
-            <a
-              href="#aanmelden"
-              className="glow-navy ml-2 bg-navy px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.15em] text-white transition-all"
-            >
-              Boek proeftraining
-            </a>
-          </div>
-
-          {/* Mobile burger */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-[5px] lg:hidden"
-            aria-label="Menu"
-          >
-            <span
-              className={`block h-[2px] w-5 bg-white transition-all duration-300 ${
-                menuOpen ? "translate-y-[7px] rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`block h-[2px] w-5 bg-white transition-all duration-300 ${
-                menuOpen ? "scale-x-0 opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block h-[2px] w-5 bg-white transition-all duration-300 ${
-                menuOpen ? "-translate-y-[7px] -rotate-45" : ""
-              }`}
-            />
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile menu overlay */}
-      <div
-        className={`fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#0a0a0a]/98 backdrop-blur-xl transition-all duration-500 lg:hidden ${
-          menuOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
-      >
-        {links.map((l, i) => (
-          <a
-            key={l.href}
-            href={l.href}
-            onClick={() => setMenuOpen(false)}
-            className="py-4 font-display text-3xl tracking-[0.15em] text-white/80 transition-colors hover:text-white"
-            style={{
-              transitionDelay: menuOpen ? `${i * 80}ms` : "0ms",
-              opacity: menuOpen ? 1 : 0,
-              transform: menuOpen ? "translateY(0)" : "translateY(20px)",
-              transition: "opacity 0.4s ease, transform 0.4s ease, color 0.3s",
-            }}
-          >
-            {l.label}
-          </a>
-        ))}
-        <a
-          href="#aanmelden"
-          onClick={() => setMenuOpen(false)}
-          className="glow-navy mt-8 bg-navy px-8 py-3 text-[13px] font-bold uppercase tracking-[0.15em] text-white"
-          style={{
-            transitionDelay: menuOpen ? "320ms" : "0ms",
-            opacity: menuOpen ? 1 : 0,
-            transform: menuOpen ? "translateY(0)" : "translateY(20px)",
-            transition: "opacity 0.4s ease, transform 0.4s ease",
-          }}
-        >
-          Gratis proeftraining
+    <nav
+      className={`sticky top-0 z-50 border-b transition-colors ${
+        scrolled ? "border-ink/10 bg-paper/90 backdrop-blur-lg" : "border-transparent bg-paper"
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-20 sm:px-6">
+        <a href="#" className="flex items-center gap-2.5" aria-label="Eman Academy — naar boven">
+          <span className="flex h-9 w-9 items-center justify-center bg-ink font-display text-xl leading-none text-sun">
+            EA
+          </span>
+          <span className="font-display text-2xl leading-none tracking-wide text-ink">
+            Eman Academy
+          </span>
         </a>
+
+        <div className="hidden items-center gap-8 md:flex">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="text-sm font-semibold text-ink/70 transition-colors hover:text-ink"
+            >
+              {l.label}
+            </a>
+          ))}
+          <a href="#aanmelden" className={`${btnPrimary} px-5 py-2.5`}>
+            Boek proeftraining
+          </a>
+        </div>
+
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] md:hidden"
+          aria-label="Menu"
+          aria-expanded={menuOpen}
+        >
+          <span className={`block h-0.5 w-6 bg-ink transition ${menuOpen ? "translate-y-[7px] rotate-45" : ""}`} />
+          <span className={`block h-0.5 w-6 bg-ink transition ${menuOpen ? "opacity-0" : ""}`} />
+          <span className={`block h-0.5 w-6 bg-ink transition ${menuOpen ? "-translate-y-[7px] -rotate-45" : ""}`} />
+        </button>
       </div>
-    </>
+
+      {menuOpen && (
+        <div className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col gap-1 bg-paper px-4 pt-6 md:hidden">
+          {[...links, { label: "Aanmelden", href: "#aanmelden" }].map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setMenuOpen(false)}
+              className="border-b border-ink/10 py-4 font-display text-4xl tracking-wide text-ink"
+            >
+              {l.label}
+            </a>
+          ))}
+          <a href="#aanmelden" onClick={() => setMenuOpen(false)} className={`${btnPrimary} mt-6`}>
+            Boek proeftraining — €14,99
+          </a>
+        </div>
+      )}
+    </nav>
   );
 }
 
@@ -207,109 +137,94 @@ function Navbar() {
    ═══════════════════════════════════════════════════════════ */
 
 function Hero() {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 100);
-    return () => clearTimeout(t);
-  }, []);
-
-  const base = "transition-all duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)]";
-  const show = visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8";
+  const stats = [
+    { value: "5", label: "spelers max per groep" },
+    { value: "60", label: "minuten vol gas" },
+    { value: "52", label: "weken per jaar" },
+  ];
 
   return (
-    <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden">
-      {/* Background photo */}
-      <div className="absolute inset-0">
-        <img
-          src="/hero-bg.jpeg"
-          alt=""
-          loading="eager"
-          className="h-full w-full object-cover object-center"
-        />
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-[#0a0a0a] via-navy/80 to-[#0a0a0a]/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 px-5 text-center">
-        <p
-          className={`${base} mb-6 text-[11px] font-semibold uppercase tracking-[0.4em] text-white/50 sm:text-xs ${show}`}
-          style={{ transitionDelay: "200ms" }}
-        >
-          Elite Jeugdvoetbal · Den Haag
-        </p>
-
-        <h1
-          className={`${base} font-display text-[clamp(3.2rem,10vw,8rem)] leading-[0.95] tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.5)] ${show}`}
-          style={{ transitionDelay: "400ms" }}
-        >
-          Echte training
-          <br />
-          <span className="text-accent">voelt zo.</span>
-        </h1>
-
-        <p
-          className={`${base} mx-auto mt-6 max-w-lg text-[12px] font-medium uppercase tracking-[0.35em] text-white/45 sm:text-[13px] ${show}`}
-          style={{ transitionDelay: "600ms" }}
-        >
-          Elite voetbaltraining in Den Haag · Max 5 spelers · Eén missie
-        </p>
-
-        <div
-          className={`${base} mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center ${show}`}
-          style={{ transitionDelay: "800ms" }}
-        >
-          <a
-            href="#aanmelden"
-            className="bg-white px-10 py-4 text-[13px] font-bold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:bg-white/90 hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]"
-          >
-            Boek een proeftraining
-          </a>
-          <a
-            href="#prijzen"
-            className="group border border-white/20 px-8 py-4 text-[13px] font-medium uppercase tracking-[0.2em] text-white/70 transition-all duration-300 hover:border-white/40 hover:text-white"
-          >
-            Bekijk aanbod{" "}
-            <span className="inline-block transition-transform duration-300 group-hover:translate-y-0.5">
-              ↓
+    <section className="px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-14">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+        <div>
+          <Eyebrow>Jeugdvoetbal · Den Haag · 7–14 jaar</Eyebrow>
+          <h1 className="font-display text-[clamp(3.6rem,11vw,7.5rem)] leading-[0.88] tracking-tight text-ink">
+            Echte training
+            <br />
+            <span className="relative isolate inline-block text-blue">
+              voelt zo.
+              <span className="absolute bottom-[0.06em] left-0 -z-10 h-[0.16em] w-full bg-sun" aria-hidden />
             </span>
-          </a>
-        </div>
-      </div>
+          </h1>
+          <p className="mt-7 max-w-md text-lg leading-relaxed text-ink/75">
+            Kleine groepen, harde trainingen en een coach die het nationale team van Aruba heeft
+            gehaald. Voor spelers die écht beter willen worden.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#aanmelden" className={btnPrimary}>
+              Boek een proeftraining <span aria-hidden>→</span>
+            </a>
+            <a href="#prijzen" className={btnGhost}>
+              Bekijk prijzen
+            </a>
+          </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-        <div className="flex animate-bounce flex-col items-center gap-2">
-          <div className="h-9 w-[22px] rounded-full border-[1.5px] border-white/20">
-            <div className="mx-auto mt-2 h-2.5 w-[2px] rounded-full bg-white/40" />
+          <dl className="mt-12 grid max-w-md grid-cols-3 border-t-2 border-ink pt-5">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-5xl leading-none text-ink">{s.value}</dd>
+                <dd className="mt-1 text-xs font-medium leading-snug text-ink/60">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="relative">
+          <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-ink sm:aspect-[5/4] lg:aspect-[4/5]">
+            <img
+              src="/hero-bg.jpg"
+              alt="Voetballer neemt de bal mee op het gras"
+              loading="eager"
+              className="h-full w-full object-cover object-[30%_center]"
+            />
+          </div>
+          <div className="absolute -bottom-6 left-4 right-4 flex items-center justify-between gap-4 rounded-2xl bg-ink p-5 text-white shadow-xl sm:left-auto sm:right-6 sm:w-80">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-sun">Proeftraining</p>
+              <p className="mt-1 text-sm text-white/80">Eén sessie, geen verplichtingen</p>
+            </div>
+            <p className="font-display text-4xl leading-none">€14,99</p>
           </div>
         </div>
       </div>
-
-      {/* Bottom gradient — smooth transition to content */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0a0a0a] to-transparent" />
     </section>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SOCIAL PROOF BAR
+   BAND
    ═══════════════════════════════════════════════════════════ */
 
-function SocialProofBar() {
+function Band() {
+  const items = ["Nationaal team Aruba", "UEFA C gediplomeerd", "Max 5 spelers", "Jaarrond training", "Den Haag"];
+  const row = (
+    <div className="flex shrink-0 items-center gap-10 pr-10">
+      {items.map((t) => (
+        <span key={t} className="flex items-center gap-10 whitespace-nowrap">
+          {t}
+          <span className="text-sun" aria-hidden>★</span>
+        </span>
+      ))}
+    </div>
+  );
   return (
-    <Section className="border-y border-white/[0.04] bg-gradient-to-r from-navy/5 via-navy/10 to-navy/5 py-5">
-      <div className="fade-up mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-3 gap-y-2 px-5 text-center text-[10px] font-semibold uppercase tracking-[0.3em] text-white/35 sm:gap-x-6 sm:text-[11px]">
-        <span>Nationaal Team Aruba</span>
-        <span className="text-accent/40">◆</span>
-        <span>UEFA C Gediplomeerd</span>
-        <span className="text-accent/40">◆</span>
-        <span>Max 5 Spelers</span>
-        <span className="text-accent/40">◆</span>
-        <span>Jaarrond Training</span>
+    <div className="overflow-hidden bg-ink py-5 font-display text-2xl tracking-wide text-white sm:text-3xl">
+      <div className="marquee flex w-max">
+        {row}
+        <div aria-hidden className="flex">{row}</div>
       </div>
-    </Section>
+    </div>
   );
 }
 
@@ -318,131 +233,84 @@ function SocialProofBar() {
    ═══════════════════════════════════════════════════════════ */
 
 function OverSam() {
-  const kwalificaties = [
-    "International Aruba",
-    "UEFA C · UEFA B (2026)",
-    "Fitness A",
-    "Max 5 spelers per groep",
-  ];
-
   const cv = [
-    { label: "Speler", value: "Nationaal team Aruba · SVV Scheveningen · Spartaan \u201920" },
-    { label: "Coach", value: "JO-13-1 SVV Scheveningen (hoofdklasse) · Spartaan \u201920" },
-    { label: "Diploma\u2019s", value: "UEFA C (behaald) · UEFA B (verwacht 2026) · Fitness A" },
+    { label: "Speler", value: "Nationaal team Aruba · SVV Scheveningen · Spartaan ’20" },
+    { label: "Coach", value: "JO13-1 SVV Scheveningen (hoofdklasse) · Spartaan ’20" },
+    { label: "Diploma’s", value: "UEFA C · UEFA B (verwacht 2026) · Fitness A" },
   ];
 
   return (
-    <Section id="over-sam" className="px-5 py-20 sm:px-8 sm:py-28 md:py-36">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[50%_1fr] md:gap-16 lg:gap-20">
-        {/* Photo */}
-        <div className="fade-up">
-          <div className="relative aspect-[3/4]">
+    <section id="over-sam" className="scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <figure className="lg:sticky lg:top-28 lg:self-start">
+          <div className="relative overflow-hidden rounded-3xl bg-ink">
             <img
-              src="/Sameman.jpeg"
-              alt="Sam Eman — Hoofdtrainer Eman Academy"
+              src="/sam.jpg"
+              alt="Sam Eman (rechts) met de beker na een gewonnen finale"
               loading="lazy"
-              className="h-full w-full object-cover object-center scale-90"
-              style={{
-                maskImage: "radial-gradient(ellipse 75% 75% at center, black 40%, transparent 100%)",
-                WebkitMaskImage: "radial-gradient(ellipse 75% 75% at center, black 40%, transparent 100%)",
-              }}
+              className="aspect-[4/5] w-full object-cover object-[70%_center]"
             />
-            {/* Name overlay */}
-            <div className="absolute inset-x-0 bottom-[10%] text-center">
-              <p className="font-display text-3xl tracking-wide text-white sm:text-4xl">
-                Sam Eman
-              </p>
-              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-accent">
-                Hoofdtrainer
-              </p>
+            <div className="absolute left-4 top-4 rounded-full bg-sun px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-ink">
+              Hoofdtrainer
             </div>
           </div>
-          {/* Caption */}
-          <p className="-mt-4 text-center text-[12px] italic text-white/25">
-            Hij staat rechts. De ander is ook gezellig, maar jouw kind wil bij Sam trainen.
-          </p>
-        </div>
+          <figcaption className="mt-3 text-sm text-ink/60">
+            Sam staat rechts. De ander is ook gezellig, maar jouw kind wil bij Sam trainen.
+          </figcaption>
+        </figure>
 
-        {/* Content */}
-        <div className="flex flex-col justify-center">
-          <SectionLabel>Over de coach</SectionLabel>
-          <h2 className="fade-up fade-up-delay-1 font-display text-[clamp(1.8rem,4.5vw,3rem)] leading-[1.05] tracking-wide">
-            De coach achter{" "}
-            <span className="text-accent">Eman Academy.</span>
+        <div>
+          <Eyebrow>Over de coach</Eyebrow>
+          <h2 className="font-display text-[clamp(2.6rem,6vw,4.5rem)] leading-[0.92] text-ink">
+            Van een stoffig veldje in Aruba naar <span className="text-blue">jouw training.</span>
           </h2>
 
-          {/* Persoonlijk verhaal */}
-          <div className="mt-8 space-y-5 text-[15px] leading-[1.75] text-white/50">
-            <p className="fade-up fade-up-delay-2">
-              Een jochie van 6 op een stoffig veldje in Aruba. Geen schoenen,
-              geen trainingsschema, geen coach die zegt wat je moet doen. Gewoon
-              een bal en de straat. Elke dag. Uren. Tot het donker werd en zijn
-              moeder hem naar binnen riep. Dat was het begin van Sam Eman.
+          <div className="mt-8 space-y-5 text-[17px] leading-relaxed text-ink/80">
+            <p>
+              Een jochie van 6 op een stoffig veldje in Aruba. Geen schoenen, geen trainingsschema,
+              geen coach. Gewoon een bal en de straat. Elke dag, tot het donker werd. Dat was het begin
+              van Sam Eman.
             </p>
-            <p className="fade-up fade-up-delay-2">
-              Van die straat groeide hij naar het nationaal team van Aruba.
-              Niet omdat iemand hem ontdekte. Omdat hij niet stopte. Die honger
-              — beter worden, elke dag, ook als niemand kijkt — dat zit in alles
-              wat Sam doet. Op het veld. In de gym. In het leven.
+            <p>
+              Van die straat groeide hij naar het nationale team van Aruba. Niet omdat iemand hem
+              ontdekte, maar omdat hij niet stopte. Die honger om elke dag beter te worden zit in alles
+              wat Sam doet.
             </p>
-            <p className="fade-up fade-up-delay-3">
-              Twee jaar geleden liet hij alles achter en stapte op een vliegtuig
-              naar Nederland. Nieuw land. Andere taal. Andere cultuur. Koud.
-              Maar Sam past zich niet aan — hij brengt mee wat hij heeft. De
-              rauwheid van het straatvoetbal. De intensiteit van Zuid-Amerika.
-              De mentaliteit dat je doorgaat als je lichaam zegt dat het genoeg is.
+            <p>
+              Twee jaar geleden stapte hij op het vliegtuig naar Nederland. Hij nam mee wat hij had:
+              de rauwheid van het straatvoetbal, de intensiteit van Zuid-Amerika en de mentaliteit dat
+              je doorgaat als je lichaam zegt dat het genoeg is.
             </p>
-            <p className="fade-up fade-up-delay-3">
-              Waarom hij coacht? Niet voor het geld. Sam coacht omdat hij
-              ziet wat de meeste trainers missen. Een kind dat talent heeft maar
-              verdwijnt in een groep van 18. Een speler die harder wil maar niet
-              de ruimte krijgt. Bij Sam krijg je die ruimte. Maximaal 5 spelers.
+            <p>
+              Waarom hij coacht? Omdat hij ziet wat veel trainers missen: een kind met talent dat
+              verdwijnt in een groep van 18. Bij Sam krijg je die ruimte. Maximaal 5 spelers.
               60 minuten. Alles eruit.
             </p>
           </div>
 
-          <blockquote className="fade-up fade-up-delay-4 mt-8 border-l-2 border-accent/30 pl-5 text-[16px] font-medium italic leading-relaxed text-white/70">
-            &ldquo;Na een training bij Sam zijn je benen kapot, je hoofd leeg, en je
-            hart vol. Wie terugkomt, wil het écht.&rdquo;
+          <blockquote className="mt-10 rounded-2xl bg-blue p-7 text-white sm:p-8">
+            <p className="font-display text-3xl leading-tight sm:text-4xl">
+              “Na een training bij Sam zijn je benen kapot, je hoofd leeg en je hart vol.”
+            </p>
+            <footer className="mt-3 text-sm font-semibold text-white/80">Wie terugkomt, wil het écht.</footer>
           </blockquote>
 
-          {/* Kwalificaties */}
-          <div className="fade-up fade-up-delay-4 mt-10 border-t border-white/[0.06] pt-8">
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.35em] text-white/25">
-              Track record
-            </p>
-            <div className="space-y-3">
-              {cv.map((item) => (
-                <div key={item.label} className="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
-                  <span className="shrink-0 text-[12px] font-bold uppercase tracking-[0.15em] text-accent/60 sm:w-24">
-                    {item.label}
-                  </span>
-                  <span className="text-[13px] leading-relaxed text-white/40">
-                    {item.value}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="fade-up fade-up-delay-4 mt-6 flex flex-wrap gap-2">
-            {kwalificaties.map((b) => (
-              <span
-                key={b}
-                className="border border-accent/20 bg-accent/5 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-accent/70"
-              >
-                {b}
-              </span>
+          <dl className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
+            {cv.map((item) => (
+              <div key={item.label} className="grid gap-1 py-4 sm:grid-cols-[120px_1fr] sm:gap-4">
+                <dt className="text-sm font-bold uppercase tracking-wider text-blue">{item.label}</dt>
+                <dd className="text-[15px] text-ink/80">{item.value}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════
-   WAAROM EMAN ACADEMY
+   WAAROM
    ═══════════════════════════════════════════════════════════ */
 
 function Waarom() {
@@ -450,56 +318,61 @@ function Waarom() {
     {
       num: "01",
       title: "Kleine groepen",
-      body: "Maximaal 5 spelers per sessie. Geen verloren kids in een groep van 15. Elke minuut aandacht voor jouw kind.",
+      body: "Maximaal 5 spelers per sessie. Geen kinderen die verdwijnen in een groep van 15. Elke minuut aandacht.",
     },
     {
       num: "02",
       title: "Zuid-Amerikaanse mentaliteit",
-      body: "Rauw, intensief, mentaal. Voetbal is meer dan techniek. Sam brengt een intensiteit die je nergens anders vindt in Den Haag.",
+      body: "Rauw, intensief, mentaal. Voetbal is meer dan techniek, en die intensiteit vind je nergens anders in Den Haag.",
     },
     {
       num: "03",
       title: "Jaarrond training",
-      body: "Geen seizoensgebonden blokken. Consistent trainen = consistent groeien. 52 weken per jaar beschikbaar.",
+      body: "Geen losse blokken. Consistent trainen is consistent groeien. 52 weken per jaar.",
     },
     {
       num: "04",
       title: "Pad naar hoger niveau",
-      body: "Voor spelers met professionele ambities. Als jij het wil, halen wij het eruit. Met een netwerk richting ADO, Sparta en Feyenoord.",
+      body: "Voor spelers met ambitie. Met een netwerk richting ADO, Sparta en Feyenoord.",
     },
   ];
 
   return (
-    <Section id="waarom" className="px-5 py-20 sm:px-8 sm:py-28 md:py-36">
+    <section id="waarom" className="scroll-mt-16 bg-ink px-4 py-20 text-white sm:px-6 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="text-center">
-          <SectionLabel>Waarom Eman Academy</SectionLabel>
-          <SectionHeadline
-            white="Dit is geen voetbalschool. Dit is een"
-            blue="ontwikkelingsprogramma."
-          />
+        <div className="grid items-end gap-10 lg:grid-cols-2">
+          <div>
+            <Eyebrow dark>Waarom Eman Academy</Eyebrow>
+            <h2 className="font-display text-[clamp(2.6rem,6vw,4.5rem)] leading-[0.92]">
+              Geen voetbalschool.
+              <br />
+              <span className="text-sun">Een ontwikkelings&shy;programma.</span>
+            </h2>
+          </div>
+          <div className="overflow-hidden rounded-3xl">
+            <img
+              src="/actie.jpg"
+              alt="Kopduel tijdens een wedstrijd van SVV Scheveningen"
+              loading="lazy"
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </div>
         </div>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 sm:mt-16 lg:gap-5">
-          {cards.map((c, i) => (
+        <div className="mt-14 grid gap-4 sm:grid-cols-2">
+          {cards.map((c) => (
             <div
               key={c.num}
-              className={`fade-up fade-up-delay-${i + 1} card-lift group border border-white/[0.06] bg-card p-7 sm:p-8 hover:border-accent/30`}
+              className="group rounded-2xl border border-white/10 bg-white/[0.04] p-7 transition hover:border-sun/60 sm:p-8"
             >
-              <span className="font-display text-3xl tracking-wider text-accent/20 transition-colors duration-300 group-hover:text-accent/40">
-                {c.num}
-              </span>
-              <h3 className="mt-3 font-display text-[22px] tracking-wide text-white sm:text-2xl">
-                {c.title}
-              </h3>
-              <p className="mt-3 text-[14px] leading-[1.7] text-white/40">
-                {c.body}
-              </p>
+              <span className="font-display text-5xl leading-none text-sun">{c.num}</span>
+              <h3 className="mt-4 font-display text-3xl tracking-wide">{c.title}</h3>
+              <p className="mt-2 text-[16px] leading-relaxed text-white/75">{c.body}</p>
             </div>
           ))}
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
@@ -509,47 +382,31 @@ function Waarom() {
 
 function HoeWerktHet() {
   const steps = [
-    {
-      num: "1",
-      title: "Meld je aan",
-      desc: "Vul het formulier in of stuur een WhatsApp. Duurt 30 seconden.",
-    },
-    {
-      num: "2",
-      title: "Proeftraining",
-      desc: "Jouw kind traint één sessie mee voor €14,99. Zonder verplichtingen.",
-    },
-    {
-      num: "3",
-      title: "Start met trainen",
-      desc: "Kies een pakket en begin met structureel beter worden.",
-    },
+    { title: "Meld je aan", desc: "Vul het formulier in of stuur een WhatsApp. Duurt 30 seconden." },
+    { title: "Proeftraining", desc: "Je kind traint één sessie mee voor €14,99. Zonder verplichtingen." },
+    { title: "Start met trainen", desc: "Kies een pakket en word elke week een stukje beter." },
   ];
 
   return (
-    <Section className="border-y border-white/[0.04] bg-card/50 px-5 py-20 sm:px-8 sm:py-24">
-      <div className="mx-auto max-w-4xl text-center">
-        <SectionLabel>Hoe werkt het</SectionLabel>
-        <h2 className="fade-up fade-up-delay-1 font-display text-[clamp(1.6rem,4vw,2.5rem)] tracking-wide">
-          In 3 stappen aan de slag
+    <section className="px-4 py-20 sm:px-6 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Eyebrow>Hoe werkt het</Eyebrow>
+        <h2 className="font-display text-[clamp(2.6rem,6vw,4.5rem)] leading-[0.92] text-ink">
+          In 3 stappen op het veld.
         </h2>
-        <div className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-6">
+        <ol className="mt-12 grid gap-4 md:grid-cols-3">
           {steps.map((s, i) => (
-            <div key={s.num} className={`fade-up fade-up-delay-${i + 1}`}>
-              <div className="mx-auto flex h-14 w-14 items-center justify-center border border-accent/20 bg-accent/5 font-display text-2xl text-accent">
-                {s.num}
-              </div>
-              <h3 className="mt-4 font-display text-lg tracking-wide">
-                {s.title}
-              </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-white/40">
-                {s.desc}
-              </p>
-            </div>
+            <li key={s.title} className="rounded-2xl bg-white p-7 shadow-[0_1px_0_rgba(10,26,51,0.08)]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-sun font-display text-2xl text-ink">
+                {i + 1}
+              </span>
+              <h3 className="mt-5 font-display text-3xl text-ink">{s.title}</h3>
+              <p className="mt-2 text-[16px] leading-relaxed text-ink/70">{s.desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
-    </Section>
+    </section>
   );
 }
 
@@ -557,274 +414,173 @@ function HoeWerktHet() {
    PRIJZEN
    ═══════════════════════════════════════════════════════════ */
 
+type Plan = {
+  name: string;
+  price: string;
+  unit: string;
+  features: string[];
+  cta: string;
+  featured?: boolean;
+  gear?: boolean;
+};
+
+function PlanCard({ plan }: { plan: Plan }) {
+  const dark = !!plan.featured;
+  return (
+    <div
+      className={`relative flex flex-col rounded-3xl p-7 sm:p-8 ${
+        dark ? "bg-ink text-white shadow-2xl md:-my-4 md:py-12" : "border-2 border-ink/10 bg-white text-ink"
+      }`}
+    >
+      {dark && (
+        <span className="absolute -top-3.5 left-7 rounded-full bg-sun px-4 py-1 text-xs font-bold uppercase tracking-wider text-ink">
+          Meest gekozen
+        </span>
+      )}
+      <h3 className="font-display text-3xl tracking-wide">{plan.name}</h3>
+      <p className="mt-3 flex items-baseline gap-1">
+        <span className="font-display text-7xl leading-none">{plan.price}</span>
+        <span className={`text-sm font-medium ${dark ? "text-white/70" : "text-ink/60"}`}>{plan.unit}</span>
+      </p>
+      <ul className="mt-7 flex-1 space-y-3">
+        {plan.features.map((f) => (
+          <li key={f} className={`flex gap-3 text-[15px] ${dark ? "text-white/90" : "text-ink/80"}`}>
+            <Check dark={dark} />
+            {f}
+          </li>
+        ))}
+      </ul>
+      {plan.gear && (
+        <div className="mt-6 rounded-xl border border-sun/40 bg-sun/10 p-4">
+          <p className="text-xs font-bold uppercase tracking-wider text-sun">Inclusief gear-pakket</p>
+          <p className="mt-1 text-sm text-white/90">Trainingsshirt · Trainingsbroek · Bidon</p>
+        </div>
+      )}
+      <a
+        href="#aanmelden"
+        className={`mt-8 rounded-full py-4 text-center text-sm font-bold transition ${
+          dark ? "bg-sun text-ink hover:bg-white" : "border-2 border-ink text-ink hover:bg-ink hover:text-white"
+        }`}
+      >
+        {plan.cta}
+      </a>
+    </div>
+  );
+}
+
 function Prijzen() {
-  const [extraOpen, setExtraOpen] = useState(false);
-  const [voorwaardenOpen, setVoorwaardenOpen] = useState(false);
+  const plans: Plan[] = [
+    {
+      name: "Flex",
+      price: "€125",
+      unit: "/maand",
+      features: ["Wekelijkse groepstraining", "Max 5 spelers per groep", "60 minuten per sessie", "Maandelijks opzegbaar"],
+      cta: "Start met Flex",
+    },
+    {
+      name: "Jaarplan",
+      price: "€99",
+      unit: "/maand",
+      features: ["Wekelijkse groepstraining", "Max 5 spelers per groep", "60 minuten per sessie"],
+      cta: "Start met het jaarplan",
+      featured: true,
+      gear: true,
+    },
+    {
+      name: "Privé 1-op-1",
+      price: "€49",
+      unit: "/sessie",
+      features: ["Sam helemaal voor jou alleen", "60 minuten, volledig op maat", "Plan wanneer het uitkomt", "Geen abonnement nodig"],
+      cta: "Plan een sessie",
+    },
+  ];
 
   return (
-    <Section id="prijzen" className="px-5 py-20 sm:px-8 sm:py-28 md:py-36">
+    <section id="prijzen" className="scroll-mt-16 bg-white px-4 py-20 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="text-center">
-          <SectionLabel>Aanbod &amp; Prijzen</SectionLabel>
-          <SectionHeadline
-            white="Train met de beste."
-            blue="Kies hoe."
-          />
-        </div>
-
-        {/* Proeftraining banner */}
-        <div className="fade-up fade-up-delay-1 mx-auto mt-12 max-w-2xl border border-accent/20 bg-gradient-to-r from-navy/15 via-card to-navy/15 p-5 text-center sm:mt-14 sm:p-6">
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-5">
-            <div>
-              <p className="text-[14px] font-medium text-white/60">
-                Kom een keer langs. Voel wat echte training is.
-              </p>
-              <p className="mt-1 font-display text-2xl tracking-wide">
-                Proeftraining — <span className="text-accent">€14,99</span>
-              </p>
-            </div>
-            <a
-              href="#aanmelden"
-              className="glow-navy shrink-0 bg-navy px-6 py-3 text-[12px] font-bold uppercase tracking-[0.2em] text-white transition-all"
-            >
-              Boek proeftraining
-            </a>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <Eyebrow>Aanbod &amp; prijzen</Eyebrow>
+            <h2 className="font-display text-[clamp(2.6rem,6vw,4.5rem)] leading-[0.92] text-ink">
+              Train met de beste.
+              <br />
+              <span className="text-blue">Kies hoe.</span>
+            </h2>
           </div>
-        </div>
-
-        {/* 3 plan cards: Flex | Jaarplan | Privé */}
-        <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-3 md:items-start">
-
-          {/* FLEX (links) */}
-          <div className="fade-up fade-up-delay-1 order-2 flex flex-col border border-white/[0.06] bg-card p-7 sm:p-8 md:order-1">
-            <h3 className="font-display text-[22px] tracking-wide sm:text-2xl">
-              FLEX
-            </h3>
-            <div className="mt-4">
-              <span className="font-display text-[48px] leading-none tracking-wide sm:text-[52px]">
-                €125
-              </span>
-              <span className="ml-1 text-[13px] text-white/30">/mnd</span>
-            </div>
-
-            <ul className="mt-6 flex-1 space-y-3">
-              <li className="flex items-start gap-2.5 text-[14px] text-white/50">
-                <span className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center bg-accent/10 text-[9px] text-accent">✓</span>
-                Wekelijkse groepstraining
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-white/50">
-                <span className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center bg-accent/10 text-[9px] text-accent">✓</span>
-                Max 5 spelers per groep
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-white/50">
-                <span className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center bg-accent/10 text-[9px] text-accent">✓</span>
-                60 minuten per sessie
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-white/50">
-                <span className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center bg-accent/10 text-[9px] text-accent">✓</span>
-                Geen contract — maandelijks opzegbaar
-              </li>
-            </ul>
-
-            <a
-              href="#aanmelden"
-              className="mt-8 block border border-white/10 py-3.5 text-center text-[12px] font-bold uppercase tracking-[0.2em] text-white/60 transition-all duration-300 hover:border-white/25 hover:text-white"
-            >
-              Start vandaag
-            </a>
-          </div>
-
-          {/* JAARPLAN (midden — de focuskaart) */}
-          <div className="fade-up fade-up-delay-2 order-1 relative flex flex-col border border-accent/30 bg-gradient-to-b from-navy/20 via-card to-card p-7 shadow-[0_0_40px_rgba(26,58,107,0.15)] sm:p-8 md:order-2 md:-mt-4 md:pb-10">
-            <span className="absolute -top-px left-6 right-6 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent" />
-            <span className="mb-4 w-fit bg-accent/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-accent">
-              Meest gekozen
-            </span>
-            <h3 className="font-display text-[22px] tracking-wide sm:text-2xl">
-              JAARPLAN
-            </h3>
-            <div className="mt-4">
-              <span className="font-display text-[52px] leading-none tracking-wide sm:text-[58px]">
-                €99
-              </span>
-              <span className="ml-1 text-[13px] text-white/30">/mnd</span>
-            </div>
-
-            <ul className="mt-6 space-y-3">
-              <li className="flex items-start gap-2.5 text-[14px] text-white/50">
-                <span className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center bg-accent/10 text-[9px] text-accent">✓</span>
-                Wekelijkse groepstraining
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-white/50">
-                <span className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center bg-accent/10 text-[9px] text-accent">✓</span>
-                Max 5 spelers per groep
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-white/50">
-                <span className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center bg-accent/10 text-[9px] text-accent">✓</span>
-                60 minuten per sessie
-              </li>
-            </ul>
-
-            {/* Gear pakket — de grote USP */}
-            <div className="mt-5 border border-accent/15 bg-accent/5 p-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent/70">
-                Inclusief gear pakket
-              </p>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                <span className="text-[13px] font-medium text-white/60">Trainingsshirt</span>
-                <span className="text-[13px] font-medium text-white/60">Trainingsbroek</span>
-                <span className="text-[13px] font-medium text-white/60">Bidon</span>
-              </div>
-            </div>
-
-            <div className="flex-1" />
-
-            <a
-              href="#aanmelden"
-              className="glow-navy mt-8 block bg-navy py-4 text-center text-[13px] font-bold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-navy-light"
-            >
-              Start vandaag
-            </a>
-          </div>
-
-          {/* PRIVÉ 1-OP-1 (rechts) */}
-          <div className="fade-up fade-up-delay-3 order-3 flex flex-col border border-white/[0.06] bg-card p-7 sm:p-8 md:order-3">
-            <h3 className="font-display text-[22px] tracking-wide sm:text-2xl">
-              PRIVÉ 1-OP-1
-            </h3>
-            <div className="mt-4">
-              <span className="font-display text-[48px] leading-none tracking-wide sm:text-[52px]">
-                €49
-              </span>
-              <span className="ml-1 text-[13px] text-white/30">/sessie</span>
-            </div>
-
-            <ul className="mt-6 flex-1 space-y-3">
-              <li className="flex items-start gap-2.5 text-[14px] text-white/50">
-                <span className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center bg-accent/10 text-[9px] text-accent">✓</span>
-                Sam helemaal voor jou alleen
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-white/50">
-                <span className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center bg-accent/10 text-[9px] text-accent">✓</span>
-                60 minuten, volledig op maat
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-white/50">
-                <span className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center bg-accent/10 text-[9px] text-accent">✓</span>
-                Plan wanneer het jou uitkomt
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-white/50">
-                <span className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center bg-accent/10 text-[9px] text-accent">✓</span>
-                Geen abonnement nodig
-              </li>
-            </ul>
-
-            <a
-              href="#aanmelden"
-              className="mt-8 block border border-white/10 py-3.5 text-center text-[12px] font-bold uppercase tracking-[0.2em] text-white/60 transition-all duration-300 hover:border-white/25 hover:text-white"
-            >
-              Plan een sessie
-            </a>
-          </div>
-
-        </div>
-
-        {/* Meer dan 1x per week */}
-        <div className="fade-up mt-8 sm:mt-10">
-          <button
-            onClick={() => setExtraOpen(!extraOpen)}
-            className="mx-auto flex items-center gap-2 text-[13px] font-medium text-white/30 transition-colors hover:text-white/50"
+          <a
+            href="#aanmelden"
+            className="flex items-center justify-between gap-6 rounded-2xl bg-sun px-6 py-5 text-ink transition hover:-translate-y-0.5 md:w-96"
           >
-            <span>Meer dan 1x per week trainen?</span>
-            <span
-              className="inline-block text-[10px] transition-transform duration-300"
-              style={{ transform: extraOpen ? "rotate(180deg)" : "rotate(0deg)" }}
-            >
-              ▼
+            <span>
+              <span className="block text-xs font-bold uppercase tracking-wider">Eerst proberen?</span>
+              <span className="mt-0.5 block text-sm font-medium">Proeftraining, zonder verplichtingen</span>
             </span>
-          </button>
-          <div
-            className="mx-auto max-w-lg overflow-hidden text-center transition-all duration-500"
-            style={{
-              maxHeight: extraOpen ? "80px" : "0px",
-              opacity: extraOpen ? 1 : 0,
-            }}
-          >
-            <p className="pt-3 text-[13px] leading-relaxed text-white/35">
-              Abonnees kunnen extra sessies bijboeken voor €25/sessie,
-              op basis van beschikbaarheid.
+            <span className="font-display text-4xl leading-none">€14,99</span>
+          </a>
+        </div>
+
+        <div className="mt-14 grid gap-5 md:grid-cols-3 md:items-center">
+          {plans.map((p) => (
+            <PlanCard key={p.name} plan={p} />
+          ))}
+        </div>
+
+        <div className="mx-auto mt-12 max-w-2xl divide-y divide-ink/10 border-y border-ink/10">
+          <details className="group py-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-ink">
+              Meer dan 1x per week trainen?
+              <span className="text-xl transition group-open:rotate-45">+</span>
+            </summary>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink/70">
+              Abonnees kunnen extra sessies bijboeken voor €25 per sessie, op basis van beschikbaarheid.
             </p>
-          </div>
-        </div>
-
-        {/* Voorwaarden accordion */}
-        <div className="mt-4">
-          <button
-            onClick={() => setVoorwaardenOpen(!voorwaardenOpen)}
-            className="mx-auto flex items-center gap-2 text-[12px] text-white/20 transition-colors hover:text-white/35"
-          >
-            <span>Voorwaarden</span>
-            <span
-              className="inline-block text-[9px] transition-transform duration-300"
-              style={{ transform: voorwaardenOpen ? "rotate(180deg)" : "rotate(0deg)" }}
-            >
-              ▼
-            </span>
-          </button>
-          <div
-            className="mx-auto max-w-2xl overflow-hidden transition-all duration-500"
-            style={{
-              maxHeight: voorwaardenOpen ? "300px" : "0px",
-              opacity: voorwaardenOpen ? 1 : 0,
-            }}
-          >
-            <div className="space-y-3 pt-4 text-[11px] leading-relaxed text-white/20">
+          </details>
+          <details className="group py-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-ink">
+              Voorwaarden
+              <span className="text-xl transition group-open:rotate-45">+</span>
+            </summary>
+            <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink/70">
               <p>
-                <span className="font-semibold text-white/30">Jaarplan:</span>{" "}
-                12 maanden contract, maandelijkse betaling. Gear wordt uitgereikt na maand 2.
-                Na 12 maanden loopt het abonnement door als Flex (€125/mnd) tenzij een nieuw
-                jaarcontract wordt afgesloten.
+                <strong className="text-ink">Jaarplan:</strong> 12 maanden contract, maandelijkse betaling.
+                Gear wordt uitgereikt na maand 2. Na 12 maanden loopt het abonnement door als Flex (€125/mnd),
+                tenzij een nieuw jaarcontract wordt afgesloten.
               </p>
               <p>
-                <span className="font-semibold text-white/30">Flex:</span>{" "}
-                Opzeggen vóór de 15e van de maand = stopt einde volgende maand.
-                Trainingsshirt verplicht na eerste maand (€35, apart te bestellen).
+                <strong className="text-ink">Flex:</strong> opzeggen vóór de 15e van de maand = stopt einde
+                volgende maand. Trainingsshirt verplicht na de eerste maand (€35, apart te bestellen).
               </p>
               <p>
-                <span className="font-semibold text-white/30">Alle trainingen:</span>{" "}
-                Onder voorbehoud van beschikbaarheid.
+                <strong className="text-ink">Alle trainingen:</strong> onder voorbehoud van beschikbaarheid.
               </p>
             </div>
-          </div>
+          </details>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
 /* ═══════════════════════════════════════════════════════════
-   TESTIMONIAL PLACEHOLDER
+   TESTIMONIAL
    ═══════════════════════════════════════════════════════════ */
 
-function Testimonials() {
+function Testimonial() {
   return (
-    <Section className="border-y border-white/[0.04] bg-gradient-to-r from-navy/5 via-navy/8 to-navy/5 px-5 py-20 sm:px-8 sm:py-24">
-      <div className="fade-up mx-auto max-w-2xl text-center">
-        <span className="font-display text-6xl leading-none text-accent/15">
-          &ldquo;
+    <section className="bg-blue px-4 py-20 text-white sm:px-6 sm:py-24">
+      <figure className="mx-auto max-w-4xl">
+        <span className="font-display text-8xl leading-[0.5] text-sun" aria-hidden>
+          “
         </span>
-        <p className="mt-2 text-[17px] italic leading-relaxed text-white/50 sm:text-lg">
-          Mijn zoon kwam thuis en zei: &lsquo;Papa, dít is hoe training moet
-          voelen.&rsquo; Sindsdien vraagt hij elke week wanneer de volgende
-          sessie is.
-        </p>
-        <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.2em] text-white/25">
-          — Vader van speler, Den Haag
-        </p>
-        <span className="mt-2 inline-block font-display text-6xl leading-none text-accent/15">
-          &rdquo;
-        </span>
-      </div>
-    </Section>
+        <blockquote className="mt-4 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02]">
+          Mijn zoon kwam thuis en zei: ‘Papa, dít is hoe training moet voelen.’ Sindsdien vraagt hij elke
+          week wanneer de volgende sessie is.
+        </blockquote>
+        <figcaption className="mt-6 text-sm font-semibold uppercase tracking-wider text-white/80">
+          Vader van een speler, Den Haag
+        </figcaption>
+      </figure>
+    </section>
   );
 }
 
@@ -837,117 +593,94 @@ function Aanmelden() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    // TODO: formulier koppelen (bijv. Brevo, Formspree of e-mail) — nu wordt er nog niets verstuurd
     setSubmitted(true);
   };
 
-  const inputClass =
-    "w-full border border-white/[0.08] bg-card px-4 py-3.5 text-[14px] text-white placeholder:text-white/20 transition-all duration-300 focus:border-accent/50 focus:bg-card-alt focus:outline-none";
+  const field =
+    "w-full rounded-xl border-2 border-ink/10 bg-paper px-4 py-3.5 text-[16px] text-ink placeholder:text-ink/45 transition focus:border-blue focus:bg-white focus:outline-none";
+  const label = "mb-1.5 block text-sm font-semibold text-ink";
 
   return (
-    <Section id="aanmelden" className="px-5 py-20 sm:px-8 sm:py-28 md:py-36">
-      <div className="mx-auto max-w-xl">
-        <div className="text-center">
-          <SectionLabel>Aanmelden</SectionLabel>
-          <h2 className="fade-up fade-up-delay-1 font-display text-[clamp(2rem,5vw,3.5rem)] tracking-wide">
-            Klaar om te beginnen?
+    <section id="aanmelden" className="scroll-mt-16 px-4 py-20 sm:px-6 sm:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div>
+          <Eyebrow>Aanmelden</Eyebrow>
+          <h2 className="font-display text-[clamp(2.6rem,6vw,4.5rem)] leading-[0.92] text-ink">
+            Klaar om te <span className="text-blue">beginnen?</span>
           </h2>
-          <p className="fade-up fade-up-delay-2 mt-3 text-[14px] text-white/35">
-            Vul het formulier in en Sam neemt binnen 24 uur contact op.
-            <br className="hidden sm:block" />{" "}
-            Proeftraining voor slechts €14,99.
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/75">
+            Vul het formulier in en Sam neemt binnen 24 uur contact op via WhatsApp. Een proeftraining kost
+            €14,99.
           </p>
+          <div className="mt-8 rounded-2xl bg-ink p-6 text-white">
+            <p className="text-sm text-white/75">Liever direct contact?</p>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-flex items-center gap-2 font-display text-3xl text-sun hover:text-white"
+            >
+              WhatsApp Sam →
+            </a>
+          </div>
+          <p className="mt-6 text-sm font-semibold text-ink/70">Beperkt aantal plekken per groep.</p>
         </div>
 
-        {submitted ? (
-          <div className="fade-up visible mt-14 border border-accent/30 bg-accent/5 p-8 text-center sm:p-10">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center bg-accent/15 font-display text-2xl text-accent">
-              ✓
+        <div className="rounded-3xl bg-white p-6 shadow-[0_20px_60px_-30px_rgba(10,26,51,0.35)] sm:p-10">
+          {submitted ? (
+            <div className="py-10 text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sun font-display text-3xl text-ink">
+                ✓
+              </div>
+              <p className="mt-6 font-display text-4xl text-ink">Aanmelding ontvangen!</p>
+              <p className="mt-2 text-ink/70">Sam neemt binnen 24 uur contact op via WhatsApp.</p>
             </div>
-            <p className="mt-5 font-display text-2xl tracking-wide">
-              Aanmelding ontvangen!
-            </p>
-            <p className="mt-2 text-[14px] text-white/40">
-              Sam neemt binnen 24 uur contact op via WhatsApp.
-            </p>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="fade-up fade-up-delay-2 mt-14 space-y-3.5">
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              <input
-                type="text"
-                placeholder="Naam ouder / verzorger"
-                required
-                className={inputClass}
-              />
-              <input
-                type="text"
-                placeholder="Naam kind"
-                required
-                className={inputClass}
-              />
-            </div>
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              <input
-                type="text"
-                placeholder="Leeftijd kind"
-                required
-                className={inputClass}
-              />
-              <input
-                type="text"
-                placeholder="Huidige club"
-                className={inputClass}
-              />
-            </div>
-            <input
-              type="tel"
-              placeholder="WhatsApp nummer"
-              required
-              className={inputClass}
-            />
-            <select
-              required
-              className={`${inputClass} appearance-none`}
-              defaultValue=""
-            >
-              <option value="" disabled>
-                Waar heb je interesse in?
-              </option>
-              <option value="jaarplan">Jaarplan — €99/maand</option>
-              <option value="flex">Flex — €125/maand</option>
-              <option value="prive">Privé 1-op-1 — €49/sessie</option>
-              <option value="proeftraining">
-                Proeftraining — €14,99
-              </option>
-            </select>
-            <button
-              type="submit"
-              className="glow-navy w-full bg-navy py-4 text-[13px] font-bold uppercase tracking-[0.2em] text-white transition-all"
-            >
-              Stuur aanmelding
-            </button>
-
-            <p className="fade-up mt-2 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-accent/40">
-              ⚡ Beperkt aantal plekken beschikbaar
-            </p>
-          </form>
-        )}
-
-        <div className="fade-up mt-10 text-center">
-          <p className="text-[12px] uppercase tracking-[0.2em] text-white/20">
-            Of stuur direct een bericht
-          </p>
-          <a
-            href="https://wa.me/31600000000"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-block text-[14px] font-semibold text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white/30"
-          >
-            WhatsApp Sam →
-          </a>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="ouder" className={label}>Naam ouder / verzorger</label>
+                  <input id="ouder" type="text" required autoComplete="name" className={field} />
+                </div>
+                <div>
+                  <label htmlFor="kind" className={label}>Naam kind</label>
+                  <input id="kind" type="text" required className={field} />
+                </div>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="leeftijd" className={label}>Leeftijd kind</label>
+                  <input id="leeftijd" type="number" min={5} max={18} required inputMode="numeric" className={field} />
+                </div>
+                <div>
+                  <label htmlFor="club" className={label}>
+                    Huidige club <span className="font-normal text-ink/50">(optioneel)</span>
+                  </label>
+                  <input id="club" type="text" className={field} />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="tel" className={label}>WhatsApp-nummer</label>
+                <input id="tel" type="tel" required autoComplete="tel" placeholder="06 12345678" className={field} />
+              </div>
+              <div>
+                <label htmlFor="interesse" className={label}>Waar heb je interesse in?</label>
+                <select id="interesse" required defaultValue="proeftraining" className={`${field} appearance-none`}>
+                  <option value="proeftraining">Proeftraining — €14,99</option>
+                  <option value="jaarplan">Jaarplan — €99/maand</option>
+                  <option value="flex">Flex — €125/maand</option>
+                  <option value="prive">Privé 1-op-1 — €49/sessie</option>
+                </select>
+              </div>
+              <button type="submit" className={`${btnPrimary} w-full py-5 text-base`}>
+                Stuur aanmelding →
+              </button>
+            </form>
+          )}
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
@@ -957,36 +690,30 @@ function Aanmelden() {
 
 function Footer() {
   return (
-    <footer className="border-t border-white/[0.04] px-5 pb-6 pt-14 sm:px-8 sm:pt-16">
+    <footer className="bg-ink px-4 pb-8 pt-16 text-white sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col items-center gap-5 text-center">
-          {/* Logo */}
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div>
-            <span className="font-display text-4xl tracking-[0.2em] text-accent/20">
-              EA
-            </span>
-            <p className="mt-1 font-display text-lg tracking-[0.25em] text-white">
-              EMAN ACADEMY
+            <p className="font-display text-[clamp(3rem,9vw,6rem)] leading-[0.85]">
+              Echte training
+              <br />
+              <span className="text-sun">voelt zo.</span>
             </p>
           </div>
-          <p className="text-[13px] italic text-white/25">
-            Echte training voelt zo.
-          </p>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-white/15">
-            Den Haag, Nederland
-          </p>
-          <a
-            href="https://instagram.com/emanacademy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/25 transition-colors hover:text-white/50"
-          >
-            @emanacademy
-          </a>
+          <div className="space-y-2 text-sm text-white/75 md:text-right">
+            <p className="font-display text-2xl tracking-wide text-white">Eman Academy</p>
+            <p>Den Haag, Nederland</p>
+            <a
+              href="https://instagram.com/emanacademy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block font-semibold text-white hover:text-sun"
+            >
+              Instagram @emanacademy
+            </a>
+          </div>
         </div>
-
-        {/* Bottom bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/[0.04] pt-6 text-[10px] uppercase tracking-[0.2em] text-white/15 sm:flex-row">
+        <div className="mt-14 flex flex-col justify-between gap-2 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row">
           <span>© 2026 Eman Academy</span>
           <span>Een Catalina Group onderneming</span>
         </div>
@@ -1001,17 +728,19 @@ function Footer() {
 
 export default function Home() {
   return (
-    <>
+    <div className="home min-h-screen bg-paper text-ink">
       <Navbar />
-      <Hero />
-      <SocialProofBar />
-      <OverSam />
-      <Waarom />
-      <HoeWerktHet />
-      <Prijzen />
-      <Testimonials />
-      <Aanmelden />
+      <main>
+        <Hero />
+        <Band />
+        <OverSam />
+        <Waarom />
+        <HoeWerktHet />
+        <Prijzen />
+        <Testimonial />
+        <Aanmelden />
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }
