@@ -6,7 +6,7 @@ import { useState, useEffect, type FormEvent, type ReactNode } from "react";
    BASIS
    ═══════════════════════════════════════════════════════════ */
 
-const WHATSAPP_URL = "https://wa.me/31600000000"; // TODO: echt nummer van Sam invullen
+const WHATSAPP_URL = "https://wa.me/31645358132";
 
 function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
